@@ -1,6 +1,20 @@
 # The 90th anniversary range (Chapter 3). Product type: merchandise.
 # Prices in euro, VAT included (Chapter 10). Images: data/products/images/.
 # The step content.php files in code/chapter03/steps/ read this file.
+# Each image becomes one media item, used by every variation that names it.
+images:
+  ann-hoodie.png:
+    name: Shopfront Hoodie
+    alt: A green hoodie with the shop's round anniversary badge on the chest
+  ann-mug.png:
+    name: Enamel Mug
+    alt: A white enamel mug with a green rim and the shop's anniversary badge
+  ann-tote.png:
+    name: Tote Bag
+    alt: A canvas tote bag printed with the shopfront and Main Street, Clooraghan
+  ann-print.png:
+    name: Shopfront Print
+    alt: A poster of the shopfront, headed Ninety Years on Main Street
 products:
   - title: Shopfront Hoodie
     department: Clothing

@@ -45,6 +45,7 @@ Added by the author's decision (2027-01-01: all of them, to cover almost everyth
 | **Services** | Orla's knitting lessons (Margaret's knitwear carried on), Aoife's bread and coffee workshops, online lessons | Selling time: dates, seats and booked time slots, access to online lessons (the lesson studio module, which the book may name), gift cards for lessons, cancellations and rescheduling. |
 | **Tickets** | The centenary céilí in the town hall in 2037 (the store turns 100), on sale ten years ahead: adult, child and family tickets | A capacity shared across ticket types, attendee details in checkout, a PDF ticket attached to the receipt email, checking tickets at the door, sold out and waiting lists. Problems from real ticket stores, explained in general terms. |
 | **Donations** | The anniversary fund for the town hall's roof; "pay what you want" for the photo pack | A price the customer sets (suggested amounts, a minimum), no VAT on donations, a donation added in the cart, recurring donations. |
+| **Gifts** | The 90th anniversary range: the enamel mug, the tote bag and the shopfront print (the Shopfront Hoodie is in Clothing) | Added in Chapter 3 (2027-01-01) for goods that belong to no other department: product and variation types, variations without attributes, media for product images. |
 
 ## Things that cut across departments
 

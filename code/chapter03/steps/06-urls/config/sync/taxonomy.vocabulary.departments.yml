@@ -1,0 +1,9 @@
+uuid: a81b00c5-a3eb-4a80-9c5f-0781bcb25e9d
+langcode: en
+status: true
+dependencies: {  }
+name: Departments
+vid: departments
+description: "The shop's departments. Every product belongs to one, and its address starts with it."
+weight: 0
+new_revision: false

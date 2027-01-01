@@ -1,0 +1,13 @@
+uuid: ab297779-4bd7-4c75-b321-178c9ca2c156
+langcode: en
+status: true
+dependencies: {  }
+id: merchandise
+label: Merchandise
+traits: {  }
+locked: false
+description: "Goods with the shop's name on them: the anniversary range, and what comes after it."
+variationTypes:
+  - merchandise
+multipleVariations: true
+injectVariationFields: true

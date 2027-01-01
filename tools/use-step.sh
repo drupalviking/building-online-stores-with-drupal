@@ -157,6 +157,9 @@ ddev dr cache:rebuild
 ddev dr config:import -y
 if [[ -f "$REPO/$step_dir/content.php" ]]; then
   mkdir -p book-tools
+  # The product data and images (data/products/) go along, for the steps
+  # that make products: they read book-tools/products/.
+  rsync -a --delete "$REPO/data/products/" book-tools/products/
   cp "$REPO/$step_dir/content.php" book-tools/step-content.php
   ddev dr php:script /var/www/html/book-tools/step-content.php
 fi
