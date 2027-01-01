@@ -45,6 +45,7 @@ Same as the other books.
 - [x] The theme: our own from Starterkit with a simple design; the basics (layout, header, footer, text, colors) supplied from the book's code; Commerce's components explained in full; Belgrade only as a reference. (Replaces "Belgrade as the starter theme", 2026-12-22.)
 - [x] A root `PROJECT-LOG.md` like the other books (replaces `docs/project-log.md` and `docs/backlog.md`); `book/` committed; the test site is `../dunmore-and-daughters`, a DDEV project outside the repository. (2027-01-01)
 - [x] No dependencies on the other books: quote them, but nothing is built from them. (2027-01-01)
+- [x] The outline's word budgets are a rough guide, not a limit: a chapter that needs more words gets them. (2027-01-01)
 
 ## History
 

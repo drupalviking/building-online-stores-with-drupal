@@ -11,7 +11,7 @@ The book teaches building online stores with Drupal Commerce to people who can b
 
 Before drafting, grill the author: what to include, what to leave out, which of the store's departments and people the chapter uses, where backlog items fit, and anything you'd otherwise have to guess. The author asked for **a lot of questions where they're vague**. Recommend an answer for each. Don't draft until they've answered; for the questions they skip, use your recommendation and say so in the report.
 
-The author's standing wish for this book (2027-01-01): **cover almost everything, with context**. Don't shrink a topic to a box because it's long or needs a module; if a chapter grows too long, propose splitting it.
+The author's standing wish for this book (2027-01-01): **cover almost everything, with context**. Don't shrink a topic to a box because it's long or needs a module. The word budgets in `OUTLINE.md` are a rough guide, not a limit: if a chapter needs more words, it gets them. Propose a split only when a chapter holds two subjects, not because of its length.
 
 ## 2. Gather the material
 
