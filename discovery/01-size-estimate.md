@@ -10,7 +10,7 @@ Measured on 2026-12-22 (`wc -w` over each manuscript's Markdown, and the built P
 |---|---|---|---|---|---|
 | 1. *Building Websites with Drupal* | 29 | ~154,000 | ~450 | 570 (PDF) | ~5,300 |
 | 2. *Theming Drupal* (drafted so far, Chapters 3–21 + 2 appendices) | 21 | ~112,000 | ~245 | not built yet | ~5,300 |
-| 3. *Drupal Module Development* | 32 | ~205,000 | n/a | n/a | ~6,400 |
+| 3. *Extending Drupal* | 32 | ~205,000 | n/a | n/a | ~6,400 |
 
 Book 1's PDF gives the density: about **270 words a page**, figures included (roughly 0.8 figures a page). Book 1 already covers two sites (core and Drupal CMS); its level of detail (every step shown, many screenshots) is the target here too.
 

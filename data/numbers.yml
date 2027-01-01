@@ -1,0 +1,270 @@
+# Numbers in the book that go out of date: versions, and support dates.
+#
+# The manuscript doesn't contain these numbers directly. It contains a
+# placeholder, {{ number:commerce_version }}, and tools/build.py fills it in
+# from this file. (The "number:" part keeps the placeholders apart from Twig,
+# which uses {{ }} too.) {{ number:checked }} is the date the numbers were
+# last fetched, as "1 January 2027".
+#
+# To update: python3 tools/update_numbers.py, then python3 tools/build.py.
+#
+# Each entry has:
+#   value:  what goes into the book. Always quoted, so YAML doesn't turn 11.10
+#           into the number 11.1.
+#   label:  what the number is, and where the book uses it.
+#   source: where a person can check it in a browser.
+#   fetch:  how tools/update_numbers.py finds the current value. Entries
+#           without it need a person: the script lists them to check by hand.
+#
+# Fetch methods (the details are in tools/update_numbers.py, copied from
+# Theming Drupal):
+#   json:   a URL returning JSON, and path: to the value. A path is keys and list
+#           indexes separated by dots; * takes every item of a list, and
+#           [key=value] picks the first item where key has that value.
+#   text:   a URL returning HTML or text, and regex: with one group.
+#   npm, pypi, github_release, github_tags, nuget: a package or repository name.
+# Options: pick: first|max, stable: true (skip beta, rc...), add: N,
+# format: thousands.
+#
+# Contributed modules come from drupal.org's Composer repository, which gives
+# versions in semantic form: 8.x-1.7 is 1.7.0 there. The first set, fetched
+# 2027-01-01, is for discovery: chapters add and remove entries as they use
+# them.
+
+checked: '2027-01-01'
+
+numbers:
+
+  drupal_version:
+    value: '11.5.1'
+    label: Drupal core 11, newest release (the book is on Drupal 11 with Commerce 3; Drupal 12 later)
+    source: https://www.drupal.org/project/drupal
+    fetch:
+      text: https://endoflife.date/api/drupal.json
+      regex: '"latest":\s*"(11\.[0-9.]+)"'
+
+  drupal12_version:
+    value: '12.0.1'
+    label: Drupal core 12, newest release (for the notes on Drupal 12)
+    source: https://www.drupal.org/project/drupal
+    fetch:
+      json: https://endoflife.date/api/drupal.json
+      path: 0.latest
+
+  commerce_version:
+    value: '3.4.2'
+    label: 'Drupal Commerce 3, newest stable release (4.0.0-alpha2 exists, for Drupal 12; not the book''s)'
+    source: https://www.drupal.org/project/commerce
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce.json
+      path: packages.drupal/commerce.*.version
+      stable: true
+
+  commerce_shipping_version:
+    value: '3.0.7'
+    label: Commerce Shipping, newest version
+    source: https://www.drupal.org/project/commerce_shipping
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_shipping.json
+      path: packages.drupal/commerce_shipping.*.version
+      stable: true
+
+  physical_version:
+    value: '1.7.0'
+    label: Physical Fields (weight and dimensions), newest version
+    source: https://www.drupal.org/project/physical
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/physical.json
+      path: packages.drupal/physical.*.version
+      stable: true
+
+  commerce_stock_version:
+    value: '3.0.0'
+    label: Commerce Stock, newest version
+    source: https://www.drupal.org/project/commerce_stock
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_stock.json
+      path: packages.drupal/commerce_stock.*.version
+      stable: true
+
+  commerce_stripe_version:
+    value: '2.2.3'
+    label: Commerce Stripe, newest version
+    source: https://www.drupal.org/project/commerce_stripe
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_stripe.json
+      path: packages.drupal/commerce_stripe.*.version
+      stable: true
+
+  commerce_paypal_version:
+    value: '2.2.1'
+    label: Commerce PayPal, newest version
+    source: https://www.drupal.org/project/commerce_paypal
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_paypal.json
+      path: packages.drupal/commerce_paypal.*.version
+      stable: true
+
+  commerce_license_version:
+    value: '3.1.2'
+    label: Commerce License, newest version
+    source: https://www.drupal.org/project/commerce_license
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_license.json
+      path: packages.drupal/commerce_license.*.version
+      stable: true
+
+  commerce_file_version:
+    value: '2.4.0'
+    label: Commerce File, newest version
+    source: https://www.drupal.org/project/commerce_file
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_file.json
+      path: packages.drupal/commerce_file.*.version
+      stable: true
+
+  commerce_recurring_version:
+    value: '2.0.0-alpha1'
+    label: Commerce Recurring, newest version (no stable release; the newest pre-release)
+    source: https://www.drupal.org/project/commerce_recurring
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_recurring.json
+      path: packages.drupal/commerce_recurring.*.version
+
+  commerce_giftcard_version:
+    value: '2.0.0'
+    label: Commerce Gift Card, newest version
+    source: https://www.drupal.org/project/commerce_giftcard
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_giftcard.json
+      path: packages.drupal/commerce_giftcard.*.version
+      stable: true
+
+  commerce_pricelist_version:
+    value: '2.16.0'
+    label: Commerce Pricelist, newest version
+    source: https://www.drupal.org/project/commerce_pricelist
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_pricelist.json
+      path: packages.drupal/commerce_pricelist.*.version
+      stable: true
+
+  commerce_registration_version:
+    value: '3.4.0'
+    label: Commerce Registration, newest version
+    source: https://www.drupal.org/project/commerce_registration
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_registration.json
+      path: packages.drupal/commerce_registration.*.version
+      stable: true
+
+  registration_version:
+    value: '3.4.9'
+    label: Entity Registration, newest version
+    source: https://www.drupal.org/project/registration
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/registration.json
+      path: packages.drupal/registration.*.version
+      stable: true
+
+  commerce_timeslots_version:
+    value: '1.1.1'
+    label: Commerce Time Slots, newest version
+    source: https://www.drupal.org/project/commerce_timeslots
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_timeslots.json
+      path: packages.drupal/commerce_timeslots.*.version
+      stable: true
+
+  commerce_bat_version:
+    value: '3.0.0-rc4'
+    label: Commerce BAT, newest version (no stable release; the newest pre-release)
+    source: https://www.drupal.org/project/commerce_bat
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_bat.json
+      path: packages.drupal/commerce_bat.*.version
+
+  commerce_ticketing_version:
+    value: '1.0.2'
+    label: Commerce Ticketing, newest version
+    source: https://www.drupal.org/project/commerce_ticketing
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_ticketing.json
+      path: packages.drupal/commerce_ticketing.*.version
+      stable: true
+
+  entity_print_version:
+    value: '2.21.0'
+    label: Entity Print, newest version
+    source: https://www.drupal.org/project/entity_print
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/entity_print.json
+      path: packages.drupal/entity_print.*.version
+      stable: true
+
+  barcodes_version:
+    value: '2.1.1'
+    label: Barcodes, newest version
+    source: https://www.drupal.org/project/barcodes
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/barcodes.json
+      path: packages.drupal/barcodes.*.version
+      stable: true
+
+  search_api_version:
+    value: '1.44.0'
+    label: Search API, newest version
+    source: https://www.drupal.org/project/search_api
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/search_api.json
+      path: packages.drupal/search_api.*.version
+      stable: true
+
+  facets_version:
+    value: '3.0.7'
+    label: Facets, newest version
+    source: https://www.drupal.org/project/facets
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/facets.json
+      path: packages.drupal/facets.*.version
+      stable: true
+
+  commerce_variation_bundle_version:
+    value: '1.0.3'
+    label: Commerce Variation Bundle, newest version
+    source: https://www.drupal.org/project/commerce_variation_bundle
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_variation_bundle.json
+      path: packages.drupal/commerce_variation_bundle.*.version
+      stable: true
+
+  commerce_vado_version:
+    value: '3.0.4'
+    label: Commerce Variation Add-on, newest version
+    source: https://www.drupal.org/project/commerce_vado
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_vado.json
+      path: packages.drupal/commerce_vado.*.version
+      stable: true
+
+  commerce_wishlist_version:
+    value: '3.0.0-rc1'
+    label: Commerce Wishlist, newest version (no stable release; the newest pre-release)
+    source: https://www.drupal.org/project/commerce_wishlist
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_wishlist.json
+      path: packages.drupal/commerce_wishlist.*.version
+
+  commerce_valitor_version:
+    value: '1.3.0'
+    label: Commerce Rapyd (commerce_valitor), the Icelandic gateway in the box on local gateways
+    source: https://www.drupal.org/project/commerce_valitor
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/commerce_valitor.json
+      path: packages.drupal/commerce_valitor.*.version
+      stable: true
+
+  ddev_version:
+    value: '1.25.6'
+    label: 'DDEV, the version the test site is built with. No fetch: it says what we used, not the newest; check the newest at publication'
+    source: https://github.com/ddev/ddev/releases
