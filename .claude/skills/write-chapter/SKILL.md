@@ -47,6 +47,10 @@ The series' voice:
   `grep -niE "\b(simply|obviously|easy|easily|of course|clearly|trivial|basically|just)\b" manuscript/NN-*.md`
 - US spelling. One line per paragraph (Obsidian shows hard line breaks).
 
+### Open source, not hosted services
+
+Never say a hosted, proprietary shop service is the better choice for anyone (the author, 2027-01-01). Owning your own material and not paying service fees to proprietary software is what open source is about. Be honest about what Commerce leaves to you (assembling it, contrib's ups and downs, keeping it updated), and show how the book helps with that; comparisons with WooCommerce or Shopify explain words and differences, they don't recommend.
+
 ## 4. The store
 
 - **Dunmore & Daughters**, a general store in Clooraghan, Co. Clare, Ireland, founded in 1937 by Patrick Dunmore and handed to his daughters Mary, Margaret, Bridget and Niamh. Today the cousins Aoife (the shop and the pantry), Orla (clothing), Ciarán (books and records) and Saoirse (computers, downloads, the web store) run it. **Saoirse is the reader's client**: she asks for each chapter's feature. The web store is built for the 90th anniversary (2027). All fictional: `discovery/03-the-store.md`.
