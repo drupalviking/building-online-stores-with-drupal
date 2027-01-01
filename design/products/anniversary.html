@@ -8,15 +8,15 @@
   book so every product looks alike and carries the shop's own name.
   tools/product_drawings.py anniversary saves every <figure id="..."> as
   data/products/images/<id>.png, 1200 x 1200 pixels.
-  The store's brand doesn't exist yet (Part 5): a plain green and sand.
+  The store's brand doesn't exist yet (Part 5): a plain green on cool greys, nothing warm or brownish.
 -->
 <style>
 :root {
-  --green: #1f5c46; --green-dark: #163f31; --sand: #a0601a; --cream: #f6efe2;
-  --ink: #23211e; --bg: #f3f0eb; --shadow: #e2ddd5;
+  --green: #1f5c46; --green-dark: #163f31; --cream: #fcfcfa;
+  --ink: #23211e; --bg: #e6edf0; --shadow: #cfd9de;
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 24px; background: #cfcac3; font-family: Georgia, "Times New Roman", serif; }
+body { margin: 0; padding: 24px; background: #b9c4c9; font-family: Georgia, "Times New Roman", serif; }
 figure { margin: 0 0 24px; width: 600px; height: 600px; background: var(--bg); }
 svg { display: block; }
 svg text { font-family: Georgia, "Times New Roman", serif; }
@@ -92,7 +92,7 @@ svg text { font-family: Georgia, "Times New Roman", serif; }
   <path d="M136 470 Q270 500 404 470 L405 455 Q270 485 135 455 Z" fill="var(--green-dark)"/>
   <!-- rim -->
   <ellipse cx="270" cy="160" rx="140" ry="26" fill="var(--green-dark)"/>
-  <ellipse cx="270" cy="160" rx="128" ry="19" fill="#e9e4da"/>
+  <ellipse cx="270" cy="160" rx="128" ry="19" fill="#e3e8ea"/>
   <!-- shading -->
   <path d="M370 180 L366 460 Q386 456 400 452 L406 176 Z" fill="#000" opacity="0.05"/>
   <!-- badge -->
@@ -105,14 +105,14 @@ svg text { font-family: Georgia, "Times New Roman", serif; }
 <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A canvas tote bag printed with the shopfront">
   <ellipse cx="300" cy="546" rx="190" ry="14" fill="var(--shadow)"/>
   <!-- handles -->
-  <path d="M220 200 Q220 60 300 60 Q380 60 380 200" fill="none" stroke="#d9ccb2" stroke-width="22"/>
+  <path d="M220 200 Q220 60 300 60 Q380 60 380 200" fill="none" stroke="#cfd6d3" stroke-width="22"/>
   <!-- bag -->
-  <path d="M130 190 L470 190 L482 540 L118 540 Z" fill="#ede3cf"/>
-  <path d="M130 190 L470 190 L471 212 L129 212 Z" fill="#d9ccb2"/>
+  <path d="M130 190 L470 190 L482 540 L118 540 Z" fill="#f2f3ef"/>
+  <path d="M130 190 L470 190 L471 212 L129 212 Z" fill="#cfd6d3"/>
   <!-- print -->
   <use href="#shopfront" x="170" y="250" width="260" height="195" style="color: var(--green)"/>
   <text x="300" y="488" text-anchor="middle" font-size="17" letter-spacing="2.5" fill="var(--green)">MAIN STREET · CLOORAGHAN</text>
-  <text x="300" y="514" text-anchor="middle" font-size="15" letter-spacing="3" fill="var(--sand)">SINCE 1937</text>
+  <text x="300" y="514" text-anchor="middle" font-size="15" letter-spacing="3" fill="var(--green-dark)">SINCE 1937</text>
 </svg>
 </figure>
 
@@ -120,15 +120,15 @@ svg text { font-family: Georgia, "Times New Roman", serif; }
 <figure id="ann-print">
 <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A poster of the shopfront, for the 90th anniversary">
   <rect x="128" y="50" width="356" height="504" fill="var(--shadow)"/>
-  <rect x="116" y="38" width="356" height="504" fill="#fbfaf7" stroke="#d6d0c6" stroke-width="2"/>
+  <rect x="116" y="38" width="356" height="504" fill="#fbfaf7" stroke="#c3ccd1" stroke-width="2"/>
   <rect x="140" y="62" width="308" height="456" fill="var(--cream)"/>
-  <text x="294" y="112" text-anchor="middle" font-size="22" letter-spacing="4" fill="var(--sand)">NINETY YEARS</text>
-  <text x="294" y="138" text-anchor="middle" font-size="13" letter-spacing="3" fill="var(--sand)">ON MAIN STREET</text>
+  <text x="294" y="112" text-anchor="middle" font-size="22" letter-spacing="4" fill="var(--green-dark)">NINETY YEARS</text>
+  <text x="294" y="138" text-anchor="middle" font-size="13" letter-spacing="3" fill="var(--green-dark)">ON MAIN STREET</text>
   <use href="#shopfront" x="160" y="160" width="268" height="201" style="color: var(--green)"/>
   <line x1="170" y1="392" x2="418" y2="392" stroke="var(--green)" stroke-width="2"/>
   <text x="294" y="432" text-anchor="middle" font-size="26" font-weight="700" fill="var(--green)">Dunmore &amp; Daughters</text>
   <text x="294" y="462" text-anchor="middle" font-size="14" letter-spacing="3" fill="var(--ink)">CLOORAGHAN · CO. CLARE</text>
-  <text x="294" y="492" text-anchor="middle" font-size="16" letter-spacing="3" fill="var(--sand)">1937 – 2027</text>
+  <text x="294" y="492" text-anchor="middle" font-size="16" letter-spacing="3" fill="var(--green-dark)">1937 – 2027</text>
 </svg>
 </figure>
 

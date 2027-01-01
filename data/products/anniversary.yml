@@ -1,0 +1,53 @@
+# The 90th anniversary range (Chapter 3). Product type: merchandise.
+# Prices in euro, VAT included (Chapter 10). Images: data/products/images/.
+# The step content.php files in code/chapter03/steps/ read this file.
+products:
+  - title: Shopfront Hoodie
+    department: Clothing
+    body: >-
+      A heavy cotton hoodie in the shop's green, with the anniversary badge on
+      the chest: ninety years on Main Street, 1937–2027. Sizes come in
+      Chapter 4; for now there is one.
+    variations:
+      - title: Shopfront Hoodie
+        sku: ANN-HOODIE
+        price: '45.00'
+        image: ann-hoodie.png
+  - title: Enamel Mug
+    department: Gifts
+    body: >-
+      A white enamel mug with a green rim and the anniversary badge. Tea on
+      the pier, coffee in the van, or a pencil pot on the counter.
+    variations:
+      - title: Enamel Mug
+        sku: ANN-MUG
+        price: '14.00'
+        image: ann-mug.png
+  - title: Tote Bag
+    department: Gifts
+    body: >-
+      A natural canvas tote printed with the shopfront as it has stood on Main
+      Street, Clooraghan, since 1937. Big enough for the Saturday shopping.
+    variations:
+      - title: Tote Bag
+        sku: ANN-TOTE
+        price: '18.00'
+        image: ann-tote.png
+  - title: Shopfront Print
+    department: Gifts
+    body: >-
+      The shopfront, drawn for the ninetieth, printed on heavy matt paper.
+      Three sizes, unframed.
+    variations:
+      - title: A4 (21 × 29.7 cm)
+        sku: ANN-PRINT-A4
+        price: '20.00'
+        image: ann-print.png
+      - title: A3 (29.7 × 42 cm)
+        sku: ANN-PRINT-A3
+        price: '30.00'
+        image: ann-print.png
+      - title: A2 (42 × 59.4 cm)
+        sku: ANN-PRINT-A2
+        price: '45.00'
+        image: ann-print.png
