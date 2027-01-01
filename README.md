@@ -8,7 +8,7 @@ The series so far:
 |---|---|---|
 | 1. *Building Websites with Drupal* (site building) | `../developing-open-sourced-web-software-with-drupal` | Drafted: 29 chapter files, ~154,000 words, ~450 images, 570-page PDF. Release work in progress. |
 | 2. *Theming Drupal* | `../theming-drupal` | Being drafted: 21 chapter files so far, ~112,000 words, ~245 images. |
-| 3. *Drupal Module Development for Drupal 11 and 12* | not public yet | 32 files, ~205,000 words. |
+| 3. *Extending Drupal* (custom modules; the working title was *Drupal Module Development for Drupal 11 and 12*) | not public yet; to be rewritten from the ground up in a new repository | 32 files, ~205,000 words. |
 | 4. *Building Online Stores with Drupal* | here | Discovery. |
 
 ## The discovery documents

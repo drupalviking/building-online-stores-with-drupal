@@ -53,3 +53,7 @@ Discovery is done and the grilling questions are answered (see "2027-01-01 – S
 ## 2027-01-01 – Client names out of the repository
 
 - Before the first push, the author's client sites' names and local paths were removed from the documents and from the whole git history (rewritten; nothing had been pushed). The Icelandic payment gateway, `commerce_valitor` (Commerce Rapyd), may be named (the author), but not the store that uses it.
+
+## 2027-01-01 – Book 3 renamed
+
+- The author renamed Book 3 **Extending Drupal**, to match *Theming Drupal* and the "… with Drupal" titles (was *Drupal Module Development for Drupal 11 and 12*). A web search found no published book with that title; a Packt cookbook has a chapter called "Extending Drupal with Custom Code". The author plans to rewrite it from the ground up in a new GitHub repository, outside this book.
