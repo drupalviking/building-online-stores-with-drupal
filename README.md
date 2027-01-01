@@ -24,7 +24,7 @@ The text and images are licensed under the [Creative Commons Attribution-ShareAl
 | `code/chapterNN/scripts/` | Tools that live in the reader's own project, next to `web/`. |
 | `data/numbers.yml` | Versions and dates that go out of date, filled into the manuscript by the build. |
 | `data/products/` | The example products and their photo credits (to come). |
-| `design/` | Each chapter's figure sources (`chapterNN/figures.html`); later the store's brand for the theme: the logo (the shop sign), fonts with their licenses. |
+| `design/` | Each chapter's figure sources (`chapterNN/figures.html`); the product drawings (`products/`, saved into `data/products/images/` with `tools/product_drawings.py`); later the store's brand for the theme: the logo (the shop sign), fonts with their licenses. |
 | `OUTLINE.md` | What goes in each chapter. |
 | `PROJECT-LOG.md` | Decisions, history, the store's site, open items, and the backlog. |
 | `discovery/`, `research/` | The research behind the book's decisions (not part of the book). |

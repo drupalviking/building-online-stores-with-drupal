@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The anniversary range: product drawings</title>
+<!--
+  Product images for the 90th anniversary range (Chapter 3), drawn for the
+  book so every product looks alike and carries the shop's own name.
+  tools/product_drawings.py anniversary saves every <figure id="..."> as
+  data/products/images/<id>.png, 1200 x 1200 pixels.
+  The store's brand doesn't exist yet (Part 5): a plain green and sand.
+-->
+<style>
+:root {
+  --green: #1f5c46; --green-dark: #163f31; --sand: #a0601a; --cream: #f6efe2;
+  --ink: #23211e; --bg: #f3f0eb; --shadow: #e2ddd5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #cfcac3; font-family: Georgia, "Times New Roman", serif; }
+figure { margin: 0 0 24px; width: 600px; height: 600px; background: var(--bg); }
+svg { display: block; }
+svg text { font-family: Georgia, "Times New Roman", serif; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- The shopfront on Main Street, drawn once and reused (200 x 150). -->
+    <symbol id="shopfront" viewBox="0 0 200 150">
+      <rect x="10" y="20" width="180" height="128" fill="var(--cream)" stroke="currentColor" stroke-width="3"/>
+      <path d="M4 22 L100 2 L196 22 Z" fill="currentColor"/>
+      <rect x="22" y="30" width="156" height="24" fill="currentColor"/>
+      <text x="100" y="46.5" text-anchor="middle" font-size="12" font-weight="700" textLength="140" lengthAdjust="spacingAndGlyphs" fill="var(--cream)">DUNMORE &amp; DAUGHTERS</text>
+      <rect x="24" y="64" width="52" height="64" fill="none" stroke="currentColor" stroke-width="3"/>
+      <line x1="50" y1="64" x2="50" y2="128" stroke="currentColor" stroke-width="2"/>
+      <line x1="24" y1="96" x2="76" y2="96" stroke="currentColor" stroke-width="2"/>
+      <rect x="124" y="64" width="52" height="64" fill="none" stroke="currentColor" stroke-width="3"/>
+      <line x1="150" y1="64" x2="150" y2="128" stroke="currentColor" stroke-width="2"/>
+      <line x1="124" y1="96" x2="176" y2="96" stroke="currentColor" stroke-width="2"/>
+      <rect x="84" y="64" width="32" height="84" fill="currentColor"/>
+      <circle cx="109" cy="108" r="2.5" fill="var(--cream)"/>
+      <rect x="18" y="128" width="64" height="6" fill="currentColor"/>
+      <rect x="118" y="128" width="64" height="6" fill="currentColor"/>
+    </symbol>
+    <!-- The anniversary badge (160 x 160). -->
+    <symbol id="badge" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="80" cy="80" r="66" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="80" y="94" text-anchor="middle" font-size="54" font-weight="700" fill="currentColor">90</text>
+      <text x="80" y="40" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="currentColor">DUNMORE &amp;</text>
+      <text x="80" y="54" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="currentColor">DAUGHTERS</text>
+      <text x="80" y="114" text-anchor="middle" font-size="10.5" letter-spacing="1.5" fill="currentColor">1937–2027</text>
+      <text x="80" y="127" text-anchor="middle" font-size="8" letter-spacing="1.2" fill="currentColor">CLOORAGHAN</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- The Shopfront Hoodie: green, the badge on the chest. -->
+<figure id="ann-hoodie">
+<svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A green hoodie with the shop's anniversary badge on the chest">
+  <ellipse cx="300" cy="548" rx="200" ry="16" fill="var(--shadow)"/>
+  <!-- sleeves -->
+  <path d="M200 146 Q110 166 96 260 L80 470 Q100 486 132 478 L175 300 Z" fill="var(--green-dark)"/>
+  <path d="M400 146 Q490 166 504 260 L520 470 Q500 486 468 478 L425 300 Z" fill="var(--green-dark)"/>
+  <rect x="78" y="456" width="58" height="30" rx="8" fill="var(--green)" transform="rotate(4 107 471)"/>
+  <rect x="464" y="456" width="58" height="30" rx="8" fill="var(--green)" transform="rotate(-4 493 471)"/>
+  <!-- body -->
+  <path d="M170 150 Q300 120 430 150 L446 520 Q300 536 154 520 Z" fill="var(--green)"/>
+  <rect x="152" y="496" width="296" height="32" rx="6" fill="var(--green-dark)"/>
+  <!-- hood -->
+  <path d="M206 150 Q210 60 300 56 Q390 60 394 150 Q350 190 300 192 Q250 190 206 150 Z" fill="var(--green-dark)"/>
+  <path d="M236 146 Q244 92 300 90 Q356 92 364 146 Q334 170 300 172 Q266 170 236 146 Z" fill="#0f2b21"/>
+  <!-- drawstrings -->
+  <path d="M278 184 Q276 214 280 232" stroke="var(--cream)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M322 184 Q324 214 320 232" stroke="var(--cream)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- pocket -->
+  <path d="M220 400 L380 400 L404 488 L196 488 Z" fill="none" stroke="var(--green-dark)" stroke-width="4"/>
+  <!-- badge -->
+  <use href="#badge" x="236" y="252" width="128" height="128" style="color: var(--cream)"/>
+</svg>
+</figure>
+
+<!-- The enamel mug: white with a dark rim, the badge in green. -->
+<figure id="ann-mug">
+<svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A white enamel mug with a dark rim and the shop's anniversary badge">
+  <ellipse cx="290" cy="500" rx="190" ry="18" fill="var(--shadow)"/>
+  <!-- handle -->
+  <path d="M400 220 Q500 220 500 320 Q500 420 400 420" fill="none" stroke="#fbfaf7" stroke-width="34"/>
+  <!-- body -->
+  <path d="M130 160 L410 160 L404 470 Q270 500 136 470 Z" fill="#fbfaf7"/>
+  <path d="M136 470 Q270 500 404 470 L405 455 Q270 485 135 455 Z" fill="var(--green-dark)"/>
+  <!-- rim -->
+  <ellipse cx="270" cy="160" rx="140" ry="26" fill="var(--green-dark)"/>
+  <ellipse cx="270" cy="160" rx="128" ry="19" fill="#e9e4da"/>
+  <!-- shading -->
+  <path d="M370 180 L366 460 Q386 456 400 452 L406 176 Z" fill="#000" opacity="0.05"/>
+  <!-- badge -->
+  <use href="#badge" x="190" y="230" width="160" height="160" style="color: var(--green)"/>
+</svg>
+</figure>
+
+<!-- The tote bag: natural canvas, the shopfront in green. -->
+<figure id="ann-tote">
+<svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A canvas tote bag printed with the shopfront">
+  <ellipse cx="300" cy="546" rx="190" ry="14" fill="var(--shadow)"/>
+  <!-- handles -->
+  <path d="M220 200 Q220 60 300 60 Q380 60 380 200" fill="none" stroke="#d9ccb2" stroke-width="22"/>
+  <!-- bag -->
+  <path d="M130 190 L470 190 L482 540 L118 540 Z" fill="#ede3cf"/>
+  <path d="M130 190 L470 190 L471 212 L129 212 Z" fill="#d9ccb2"/>
+  <!-- print -->
+  <use href="#shopfront" x="170" y="250" width="260" height="195" style="color: var(--green)"/>
+  <text x="300" y="488" text-anchor="middle" font-size="17" letter-spacing="2.5" fill="var(--green)">MAIN STREET · CLOORAGHAN</text>
+  <text x="300" y="514" text-anchor="middle" font-size="15" letter-spacing="3" fill="var(--sand)">SINCE 1937</text>
+</svg>
+</figure>
+
+<!-- The shopfront print: one image for all three sizes. -->
+<figure id="ann-print">
+<svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A poster of the shopfront, for the 90th anniversary">
+  <rect x="128" y="50" width="356" height="504" fill="var(--shadow)"/>
+  <rect x="116" y="38" width="356" height="504" fill="#fbfaf7" stroke="#d6d0c6" stroke-width="2"/>
+  <rect x="140" y="62" width="308" height="456" fill="var(--cream)"/>
+  <text x="294" y="112" text-anchor="middle" font-size="22" letter-spacing="4" fill="var(--sand)">NINETY YEARS</text>
+  <text x="294" y="138" text-anchor="middle" font-size="13" letter-spacing="3" fill="var(--sand)">ON MAIN STREET</text>
+  <use href="#shopfront" x="160" y="160" width="268" height="201" style="color: var(--green)"/>
+  <line x1="170" y1="392" x2="418" y2="392" stroke="var(--green)" stroke-width="2"/>
+  <text x="294" y="432" text-anchor="middle" font-size="26" font-weight="700" fill="var(--green)">Dunmore &amp; Daughters</text>
+  <text x="294" y="462" text-anchor="middle" font-size="14" letter-spacing="3" fill="var(--ink)">CLOORAGHAN · CO. CLARE</text>
+  <text x="294" y="492" text-anchor="middle" font-size="16" letter-spacing="3" fill="var(--sand)">1937 – 2027</text>
+</svg>
+</figure>
+
+</body>
+</html>
