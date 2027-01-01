@@ -69,7 +69,7 @@ That's a lot, and it's enough to run a simple store. But a look at Saoirse's pla
 - **Subscriptions, licenses, downloads, gift cards, tickets, bookings.** All contributed modules, of very different ages and states of health.
 - **Payment providers.** Commerce knows what a payment gateway is, but the gateways for Stripe, PayPal and hundreds of others are contributed modules, one per provider.
 - **Search and facets.** Drupal's own Search API and Facets modules, which work with any content, products included.
-- **Accounting.** Commerce keeps the orders; it doesn't keep your books. Sending orders to an accounting system is a job for an integration.
+- **Accounting.** Commerce keeps the orders, and with a contributed module it makes invoices, but it doesn't keep your books. Getting orders, payments and refunds into an accounting system is a job for an integration, and there are as many accounting systems as there are accountants. Part 6 has a chapter on how to go about it, whatever system yours uses.
 
 This is the honest part: **Commerce is a toolkit, and we assemble the store ourselves**. That means choosing modules, judging whether each one is healthy, and keeping all of them up to date. Some of the modules we need are in excellent shape. Some are small, or slow, or not yet ready for the newest Drupal. And a few things Saoirse wants don't exist at all yet.
 
@@ -147,7 +147,7 @@ The book is in six parts.
 
 **Part 5, The store theme**, gives the store a look of its own, a theme made from Drupal core's Starterkit. The general parts of the theme (the layout, header, footer, typography and colors) come ready-made with the book's code, so these chapters spend their pages on Commerce's own parts: product pages, product cards, the mini-cart, the cart, checkout and the emails. Until then, the store runs on Olivero, Drupal's default theme, and every chapter shows what its screens look like there.
 
-**Part 6, Running the store**, covers customers and their accounts, importing products and talking to other systems, a **second store in the UK** (with its own currency, warehouse and tax rules), and going live.
+**Part 6, Running the store**, covers customers and their accounts, importing products, connecting the store to an accounting system, a **second store in the UK** (with its own currency, warehouse and tax rules), and going live.
 
 %% A tour of the finished store with screenshots goes here once the store is built: the front page, a product page, the cart, checkout, the order in the admin, and the UK store. %%
 

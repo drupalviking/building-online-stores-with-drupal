@@ -117,10 +117,11 @@ The plan for each chapter is in `OUTLINE.md`.
 | 29. Cart, Checkout and Emails | Proposed. |
 | **Part 6: Running the store** |  |
 | 30. Customers | Proposed. |
-| 31. Importing Products and Talking to Other Systems | Proposed. |
-| 32. A Second Store: the UK Shop | Proposed. |
-| 33. Going Live | Proposed. |
-| 34. Where Next | Proposed. |
+| 31. Importing Products | Proposed. |
+| 32. Accounting and Other Systems | Proposed. Split from Chapter 31 (2027-01-01). |
+| 33. A Second Store: the UK Shop | Proposed. |
+| 34. Going Live | Proposed. |
+| 35. Where Next | Proposed. |
 | Appendix A. Setting up the example store (scripts, the example product data, the readers' repository) | Proposed. |
 | Appendix B. Answers to the advanced exercises | Proposed. |
 

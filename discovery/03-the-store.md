@@ -21,7 +21,7 @@ Every person and place here is fictional. Decided by the author (2026-12-22): th
   - **Ciarán** runs **books and records**, and knows which customers want the vinyl and which the download. He's the first son behind the counter in ninety years, and the family's running joke is that he'll never get his name on the sign.
   - **Saoirse** ("Seer-sha", another name to say out loud), the youngest, started the **computer corner** and the **downloads** (e-books, the shop's own photo pack of the coast, gift cards). She wants the web store, and she is the reader's client, who asks for each chapter's feature.
 - **2027: ninety years.** The web store is built for the shop's 90th anniversary. That's why the reader builds it now, and it gives the store an anniversary sale for the promotions chapter.
-- **After Brexit**, the web store's customers in Britain pay customs and wait for parcels. The family opens a small UK shop with its own warehouse in Britain: that's Chapter 32's second store.
+- **After Brexit**, the web store's customers in Britain pay customs and wait for parcels. The family opens a small UK shop with its own warehouse in Britain: that's Chapter 33's second store.
 
 ### A brand for the theme
 
