@@ -82,7 +82,7 @@ The plan for each chapter is in `OUTLINE.md`.
 |---|---|
 | **Part 1: Foundations** |  |
 | Preface | Proposed. |
-| 1. What Drupal Commerce Is, and the Store We'll Build | **Drafted** (2027-01-01) on `feature/chapter-01-what-commerce-is`, for the author's review. The Dunmore story and Saoirse's brief; what Commerce is and its history (Ubercart to Commerce 4); what it does and leaves to contrib and to us; the building blocks (Figure 1.1) and one order's life (Figure 1.2); the store part by part, with the departments table; the 2037 box; Coming from WooCommerce or Shopify (a terms table); what you need and what you can skip. About 5,000 words, 2 figures (from `design/chapter01/figures.html`). |
+| 1. What Drupal Commerce Is, and the Store We'll Build | **Reviewed** (2027-01-01) on `feature/chapter-01-what-commerce-is`: the author kept everything as drafted. The Dunmore story and Saoirse's brief; what Commerce is and its history (Ubercart to Commerce 4); what it does and leaves to contrib and to us; the building blocks (Figure 1.1) and one order's life (Figure 1.2); the store part by part, with the departments table; the 2037 box; Coming from WooCommerce or Shopify (a terms table); what you need and what you can skip. About 5,000 words, 2 figures (from `design/chapter01/figures.html`). |
 | 2. Installing Commerce and Setting Up the Store | Proposed. |
 | 3. Products and Variations | Proposed. |
 | 4. Attributes: the Clothing Department | Proposed. |

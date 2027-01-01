@@ -10,10 +10,10 @@ Read this first when picking the work up in a new session.
 
 ### Resume here (2027-01-01)
 
-- **Chapter 1 drafted**, *What Drupal Commerce Is, and the Store We'll Build*, on `feature/chapter-01-what-commerce-is`, for the author's review: `manuscript/01-what-drupal-commerce-is.md` (about 5,000 words, 2 figures drawn in `design/chapter01/figures.html` and exported with `tools/design_figures.py 01`). The grilling: all of Claude's recommendations except #3 (the author: never say a hosted, proprietary service is the better option; see Decisions). Nothing to test on a site: the chapter has no steps.
+- **Chapter 1 reviewed (2027-01-01)**: the author likes everything in it and kept it as drafted (the opening story's length, the Shopfront Hoodie at €45, Margaret's corner and the Friday bus's records all stay). Drafted as: `manuscript/01-what-drupal-commerce-is.md` (about 5,000 words, 2 figures drawn in `design/chapter01/figures.html` and exported with `tools/design_figures.py 01`). The grilling: all of Claude's recommendations except #3 (the author: never say a hosted, proprietary service is the better option; see Decisions). Nothing to test on a site: the chapter has no steps.
 - **Facts checked** for Chapter 1: release dates from drupal.org's release feeds (Ubercart 5.x-1.0 2008-06-04, Commerce 7.x-1.0 2011-08-23, 8.x-2.0 2017-09-20, 3.0.0 2025-01-22, 4.0.0-alpha1/alpha2 2026-12-28), usage from drupal.org's API (36,562 sites, 9,730 on 7.x-1.x), the order workflows from Commerce 3.4.2's `commerce_order.workflows.yml`, Commerce Guys (2009), Platform.sh's spin-off (2016) and the rename to Centarro (2019) from The Drop Times' interview and drupal.org. drupal.org, Shopify's help center and The Drop Times refuse automated requests (403/406): their links were found through search, not opened.
 - **Accounting (2027-01-01):** Chapter 31 split; Chapter 32 *Accounting and Other Systems* added to `OUTLINE.md`, and Chapter 1 now points to it. Decided: specific accounting systems are only mentioned; the worked examples are generic (a CSV export, and JSON sent to a test endpoint), as the book's own code, not a companion module; the contrib `webhooks` module is checked first.
-- **Next:** the author reviews Chapter 1. Then Chapter 2 (installing Commerce), the first chapter with a site: design `tools/setup.sh` and `tools/use-step.sh` and build `../dunmore-and-daughters`.
+- **Next:** the author pushes and merges `feature/chapter-01-what-commerce-is`. Then Chapter 2 (installing Commerce), the first chapter with a site: design `tools/setup.sh` and `tools/use-step.sh` and build `../dunmore-and-daughters`.
 
 ## How we work
 
@@ -52,7 +52,9 @@ Same as the other books.
 
 ## History
 
-### 2027-01-01 – Chapter 1 drafted
+### 2027-01-01 – Chapter 1 drafted and reviewed
+
+- Reviewed by the author the same day, with no changes.
 
 - `manuscript/01-what-drupal-commerce-is.md`, two figures, `tools/design_figures.py` copied from *Theming Drupal*. Numbers added: `commerce_usage`, `commerce7_usage`.
 
