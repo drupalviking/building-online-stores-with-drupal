@@ -10,10 +10,11 @@ Read this first when picking the work up in a new session.
 
 ### Resume here (2027-01-01)
 
-- **Chapter 1 reviewed (2027-01-01)**: the author likes everything in it and kept it as drafted (the opening story's length, the Shopfront Hoodie at €45, Margaret's corner and the Friday bus's records all stay). Drafted as: `manuscript/01-what-drupal-commerce-is.md` (about 5,000 words, 2 figures drawn in `design/chapter01/figures.html` and exported with `tools/design_figures.py 01`). The grilling: all of Claude's recommendations except #3 (the author: never say a hosted, proprietary service is the better option; see Decisions). Nothing to test on a site: the chapter has no steps.
-- **Facts checked** for Chapter 1: release dates from drupal.org's release feeds (Ubercart 5.x-1.0 2008-06-04, Commerce 7.x-1.0 2011-08-23, 8.x-2.0 2017-09-20, 3.0.0 2025-01-22, 4.0.0-alpha1/alpha2 2026-12-28), usage from drupal.org's API (36,562 sites, 9,730 on 7.x-1.x), the order workflows from Commerce 3.4.2's `commerce_order.workflows.yml`, Commerce Guys (2009), Platform.sh's spin-off (2016) and the rename to Centarro (2019) from The Drop Times' interview and drupal.org. drupal.org, Shopify's help center and The Drop Times refuse automated requests (403/406): their links were found through search, not opened.
-- **Accounting (2027-01-01):** Chapter 31 split; Chapter 32 *Accounting and Other Systems* added to `OUTLINE.md`, and Chapter 1 now points to it. Decided: specific accounting systems are only mentioned; the worked examples are generic (a CSV export, and JSON sent to a test endpoint), as the book's own code, not a companion module; the contrib `webhooks` module is checked first.
-- **Next:** the author pushes and merges `feature/chapter-01-what-commerce-is`. Then Chapter 2 (installing Commerce), the first chapter with a site: design `tools/setup.sh` and `tools/use-step.sh` and build `../dunmore-and-daughters`.
+- **Chapter 2 drafted (2027-01-01)** on `feature/chapter-02-installing-commerce`, waiting for the author's review: `manuscript/02-installing-commerce.md` (about 6,100 words, 15 screenshots). The grilling: all of Claude's recommendations, plus the OK for `use-step.sh` to import configuration on the test site. Then, during the work: **Drush 15 and `dr`** throughout, not Drush 13 (the author: "we work with things going forward rather than pinning backwards").
+- **The test site exists**: `../dunmore-and-daughters` (see "The store's site"), with `tools/setup.sh`, `tools/install.php`, `tools/use-step.sh` and `tools/screenshots.py`. Steps `code/chapter02/steps/01-commerce` and `02-the-store` tested from `start`, forward and back.
+- **Found while building** (all in the chapter): Drupal 11.5's installer doesn't ask for the country any more, and Commerce imports the default country's currency on install (the US dollar when there's none), so the country is set first; the Standard profile's new welcome page is the front page, and visitors get Access denied; Drush 15 has no `site:install`, `user:login` or `cex`, takes module lists with commas, and `config:set` asks for confirmation; the first store's currency isn't preselected.
+- **Next:** the author reviews Chapter 2. Then Chapter 3, Products and Variations (grill first).
+- **Chapter 1** was reviewed the same day with no changes; its facts and sources are in the History.
 
 ## How we work
 
@@ -49,12 +50,25 @@ Same as the other books.
 - [x] The book never says a hosted, proprietary shop service is the better option: owning your material and paying no fees to proprietary software is what open source is about. Be honest about what Commerce leaves to you (assembling, contrib, upkeep), not by recommending proprietary services. (2027-01-01, Chapter 1's grilling)
 - [x] Chapter 31 split in two: 31 Importing Products, 32 Accounting and Other Systems (a full chapter: where to go and what to do for any system); the chapters after it move up one (33 UK store, 34 Going Live, 35 Where Next). `commerce_invoice` (invoices and credit notes) goes in Chapter 8, Orders. Chapter 32 only mentions specific accounting systems (Dolibarr, Odoo Community, ERPNext; modules for proprietary ones); its worked examples are generic, a CSV export and paid orders and refunds sent as JSON to a test endpoint, as the book's own example code, not a companion module, with the contrib `webhooks` module checked first. (2027-01-01)
 - [x] The outline's word budgets are a rough guide, not a limit: a chapter that needs more words gets them. (2027-01-01)
+- [x] Drush 15 and Drupal's `dr` in the book and the tools, not Drush 13: "we work with things going forward rather than pinning backwards". The reader installs Drupal in the browser; the tools install with `tools/install.php`. (2027-01-01, Chapter 2)
+- [x] `tools/use-step.sh` may run `dr config:import` on the book's test site without asking each time; only that site. (2027-01-01, Chapter 2's grilling)
+- [x] The test site: PHP 8.4, MariaDB 11.8, `admin` / `12345`, configuration in `config/sync/` outside the web root; a step carries all of the configuration, and the Composer files and custom code only when they change; content comes from a step's `content.php`. (2027-01-01)
+- [x] Commerce Kickstart and Commerce's recipes explained in Chapter 2, not installed: the book builds by hand. (2027-01-01)
 
 ## History
+
+### 2027-01-01 – Chapter 2 drafted
+
+- `manuscript/02-installing-commerce.md`, steps `01-commerce` (Commerce 3.4.2 with Composer, Product/Cart/Checkout and their dependencies turned on, Ireland as the default country, Monday as the first day) and `02-the-store` (the store, from `content.php`).
+- New tools: `setup.sh`, `install.php`, `use-step.sh`, `screenshots.py` (with a walk for Chapter 2 that empties the test site's database, installs in the browser and puts the snapshot back). `code/start/` holds the site before Chapter 2 (Drupal 11.5.1, Drush 15.0.1), with Minimal as the profile in its configuration because Drupal can't install Standard from configuration (Standard has a `hook_install()`).
+- Numbers added: the seven dependency modules' versions, `drush_version`, `kickstart_version`, `php_version`.
+- Facts checked on the site and in the code: Commerce's `commerce_price.install` (imports the default country's currency, US when none), `DefaultLocaleResolver` (language + default country: `en-IE`), the formats of one price in five locales, Ireland's and the UK's address formats in `commerceguys/addressing`, the first store always being the default (`StoreForm`), the billing profile as an entity reference revision, Commerce's inbox fetched from centarro.io; Kickstart 5.2.5's template (Drush ^13, Drupal ^11, config_split, symfony_mailer, facets, Belgrade) from Packagist and the recipes' `recipe.yml` on git.drupalcode.org; Drush 15 from Moshe Weitzman's post and Drush's own docs in `vendor/`. docs.drupalcommerce.org's old paths 404: the links use `/v2/installation/` and `/v2/developer-guide/stores/getting-started/`.
 
 ### 2027-01-01 – Chapter 1 drafted and reviewed
 
 - Reviewed by the author the same day, with no changes.
+- **Facts checked** for Chapter 1: release dates from drupal.org's release feeds (Ubercart 5.x-1.0 2008-06-04, Commerce 7.x-1.0 2011-08-23, 8.x-2.0 2017-09-20, 3.0.0 2025-01-22, 4.0.0-alpha1/alpha2 2026-12-28), usage from drupal.org's API (36,562 sites, 9,730 on 7.x-1.x), the order workflows from Commerce 3.4.2's `commerce_order.workflows.yml`, Commerce Guys (2009), Platform.sh's spin-off (2016) and the rename to Centarro (2019) from The Drop Times' interview and drupal.org. drupal.org, Shopify's help center and The Drop Times refuse automated requests (403/406): their links were found through search, not opened.
+- **Accounting (2027-01-01):** Chapter 31 split; Chapter 32 *Accounting and Other Systems* added to `OUTLINE.md`, and Chapter 1 now points to it. Decided: specific accounting systems are only mentioned; the worked examples are generic (a CSV export, and JSON sent to a test endpoint), as the book's own code, not a companion module; the contrib `webhooks` module is checked first.
 
 - `manuscript/01-what-drupal-commerce-is.md`, two figures, `tools/design_figures.py` copied from *Theming Drupal*. Numbers added: `commerce_usage`, `commerce7_usage`.
 
@@ -118,7 +132,9 @@ Same as the other books.
 
 ## The store's site
 
-Not built yet. Planned: `../dunmore-and-daughters`, a DDEV project with Drupal 11 and Commerce 3, built from scratch; `tools/setup.sh` and `tools/use-step.sh` designed with the first chapter that needs them. Log in with `admin` / `12345`, like the other books' sites.
+`../dunmore-and-daughters`, a DDEV project (DDEV 1.25.6, PHP 8.4, MariaDB 11.8), built by `tools/setup.sh` from `code/start/`; on this machine it answers at `https://dunmore-and-daughters.ddev.site:8443` (port 443 is taken). Log in with `admin` / `12345`. Snapshot `start` is the site before Chapter 2. **Now at Chapter 2's step 02** (the store), configuration clean.
+
+- The site was installed with Minimal as the profile (see History), so it has no Standard welcome page: its front page (`/admin/welcome`) is a 404, and the sidebar has no Welcome item. Readers' sites, installed in the browser with Standard, have both; the Chapter 2 walk shows the reader's version.
 
 ## Backlog
 

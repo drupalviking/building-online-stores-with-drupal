@@ -264,6 +264,92 @@ numbers:
       path: packages.drupal/commerce_valitor.*.version
       stable: true
 
+  address_version:
+    value: '2.0.6'
+    label: 'Address, newest stable release (Commerce needs it). Chapter 2'
+    source: https://www.drupal.org/project/address
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/address.json
+      path: packages.drupal/address.*.version
+      stable: true
+
+  entity_version:
+    value: '1.9.0'
+    label: 'Entity API, newest stable release (Commerce needs it). Chapter 2'
+    source: https://www.drupal.org/project/entity
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/entity.json
+      path: packages.drupal/entity.*.version
+      stable: true
+
+  inline_entity_form_version:
+    value: '3.1.0'
+    label: 'Inline Entity Form, newest stable release (Commerce needs it). Chapter 2'
+    source: https://www.drupal.org/project/inline_entity_form
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/inline_entity_form.json
+      path: packages.drupal/inline_entity_form.*.version
+      stable: true
+
+  profile_version:
+    value: '1.17.0'
+    label: 'Profile, newest stable release (Commerce needs it). Chapter 2'
+    source: https://www.drupal.org/project/profile
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/profile.json
+      path: packages.drupal/profile.*.version
+      stable: true
+
+  state_machine_version:
+    value: '1.15.0'
+    label: 'State Machine, newest stable release (Commerce needs it). Chapter 2'
+    source: https://www.drupal.org/project/state_machine
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/state_machine.json
+      path: packages.drupal/state_machine.*.version
+      stable: true
+
+  token_version:
+    value: '1.18.0'
+    label: 'Token, newest stable release (Commerce needs it). Chapter 2'
+    source: https://www.drupal.org/project/token
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/token.json
+      path: packages.drupal/token.*.version
+      stable: true
+
+  entity_reference_revisions_version:
+    value: '1.15.0'
+    label: 'Entity Reference Revisions, newest stable release (Commerce Order needs it). Chapter 2'
+    source: https://www.drupal.org/project/entity_reference_revisions
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/entity_reference_revisions.json
+      path: packages.drupal/entity_reference_revisions.*.version
+      stable: true
+
+  drush_version:
+    value: '15.0.1'
+    label: 'Drush, newest release (adds its commands to Drupal''s dr). Chapter 2'
+    source: https://packagist.org/packages/drush/drush
+    fetch:
+      json: https://repo.packagist.org/p2/drush/drush.json
+      path: packages.drush/drush.*.version
+      stable: true
+
+  kickstart_version:
+    value: '5.2.5'
+    label: 'Commerce Kickstart project template, newest release (on Drupal 11 and Drush 13). Chapter 2'
+    source: https://packagist.org/packages/centarro/commerce-kickstart-project
+    fetch:
+      json: https://repo.packagist.org/p2/centarro/commerce-kickstart-project.json
+      path: packages.centarro/commerce-kickstart-project.*.version
+      stable: true
+
+  php_version:
+    value: '8.4'
+    label: 'The PHP version of the test site (DDEV). Chapter 2. No fetch: change it when the book moves'
+    source: https://www.drupal.org/docs/getting-started/system-requirements/php-requirements
+
   commerce_usage:
     value: '36,500'
     label: 'Sites using Drupal Commerce, all versions, rounded (36,562 on 2027-01-01). Chapter 1. No fetch: drupal.org''s API gives it per branch; add them up'
