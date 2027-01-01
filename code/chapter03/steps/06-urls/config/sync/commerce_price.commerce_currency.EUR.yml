@@ -1,0 +1,9 @@
+uuid: 7590ccad-d08e-457d-923c-64e8f53d86c8
+langcode: en
+status: true
+dependencies: {  }
+currencyCode: EUR
+name: Euro
+numericCode: '978'
+symbol: €
+fractionDigits: 2

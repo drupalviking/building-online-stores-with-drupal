@@ -1,0 +1,30 @@
+uuid: 4389309a-a600-46b9-b71e-b3f51c5f0c2a
+langcode: en
+status: true
+dependencies:
+  module:
+    - contextual
+    - file
+    - navigation
+    - node
+    - path
+    - system
+_core:
+  default_config_hash: uxipD1lJlegfp7danqbu2GDmZ7JNY5-HlXc3RfIdd2I
+id: content_editor
+label: 'Content editor'
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access navigation'
+  - 'administer url aliases'
+  - 'create url aliases'
+  - 'delete own files'
+  - 'revert all revisions'
+  - 'view all revisions'
+  - 'view own unpublished content'
+  - 'view the administration theme'

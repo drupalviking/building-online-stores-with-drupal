@@ -1,0 +1,10 @@
+uuid: 0bcab281-059a-41fb-9d4c-d58d7e00994b
+langcode: en
+status: true
+dependencies: {  }
+id: merchandise
+label: Merchandise
+traits: {  }
+locked: false
+orderItemType: default
+generateTitle: false

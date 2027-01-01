@@ -318,6 +318,33 @@ numbers:
       path: packages.drupal/token.*.version
       stable: true
 
+  pathauto_version:
+    value: '1.16.0'
+    label: 'Pathauto, newest stable release (product addresses). Chapter 3'
+    source: https://www.drupal.org/project/pathauto
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/pathauto.json
+      path: packages.drupal/pathauto.*.version
+      stable: true
+
+  redirect_version:
+    value: '1.14.0'
+    label: 'Redirect, newest stable release (redirects when an address changes). Chapter 3'
+    source: https://www.drupal.org/project/redirect
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/redirect.json
+      path: packages.drupal/redirect.*.version
+      stable: true
+
+  ctools_version:
+    value: '4.1.2'
+    label: 'Chaos Tools (ctools), newest stable release (Pathauto needs it). Chapter 3'
+    source: https://www.drupal.org/project/ctools
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/ctools.json
+      path: packages.drupal/ctools.*.version
+      stable: true
+
   entity_reference_revisions_version:
     value: '1.15.0'
     label: 'Entity Reference Revisions, newest stable release (Commerce Order needs it). Chapter 2'
@@ -359,6 +386,16 @@ numbers:
     value: '9,700'
     label: 'Sites using Commerce 1 (7.x-1.x) on Drupal 7, rounded (9,730 on 2027-01-01). Chapter 1'
     source: https://www.drupal.org/project/usage/commerce
+
+  pathauto_usage:
+    value: '485,000'
+    label: 'Sites using Pathauto, all versions, rounded (485,395 on 2027-01-01, from the author). Chapter 3'
+    source: https://www.drupal.org/project/usage/pathauto
+
+  redirect_usage:
+    value: '315,000'
+    label: 'Sites using Redirect, all versions, rounded (314,664 on 2027-01-01, from the author). Chapter 3'
+    source: https://www.drupal.org/project/usage/redirect
 
   ddev_version:
     value: '1.25.6'

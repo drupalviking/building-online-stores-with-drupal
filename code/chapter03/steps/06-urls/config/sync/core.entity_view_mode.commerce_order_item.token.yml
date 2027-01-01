@@ -1,0 +1,11 @@
+uuid: 7754450a-e756-4202-b8f4-7f051437eeed
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_order
+id: commerce_order_item.token
+label: Token
+description: null
+targetEntityType: commerce_order_item
+cache: true

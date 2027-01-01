@@ -53,7 +53,7 @@ SHOTS = {
     # 02: on step 02 (tools/use-step.sh 02 02). The rest of the chapter is the
     # walk below.
     "02": [
-        ("olivero", "02-store-olivero", "/store/1", 1280, 900, True),
+        ("store-page", "02-store-page", "/store/1", 1280, 900, True),
     ],
 }
 
@@ -67,6 +67,11 @@ def shot(page, name, height=None):
     if height:
         page.set_viewport_size({"width": page.viewport_size["width"], "height": height})
         page.wait_for_timeout(400)
+    # Park the mouse in an empty corner: left over a menu, it opens a flyout
+    # (the admin sidebar's Configuration menu covered two of Chapter 3's shots).
+    size = page.viewport_size
+    page.mouse.move(size["width"] - 2, size["height"] - 2)
+    page.wait_for_timeout(300)
     page.wait_for_load_state("networkidle")
     page.evaluate("document.fonts.ready")
     page.screenshot(path=str(OUT / f"{name}.png"))
@@ -200,8 +205,147 @@ def walk_02(browser, url, tag):
         ddev("snapshot", "--cleanup", "--name=screenshots-02", "-y")
 
 
+def use_step(chapter, step):
+    subprocess.run([str(ROOT / "tools" / "use-step.sh"), chapter, step], check=True)
+
+
+def walk_03(browser, url, tag):
+    """Chapter 3: products, variations, media, departments and addresses.
+
+    Needs the test site at Chapter 3's step 06 or 04 (tools/use-step.sh 03 06).
+    The walk puts the site on step 04 for the product page before it's tidied,
+    then on 05 and 06, and leaves it on 06. Forms are filled in as the reader
+    fills them, but not saved: the steps have made what they make already.
+    """
+    use_step("03", "04")
+    context = browser.new_context(ignore_https_errors=True, device_scale_factor=2,
+                                  viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    log_in(page, url)
+    visitor = browser.new_context(ignore_https_errors=True, device_scale_factor=2,
+                                  viewport={"width": 1280, "height": 900})
+    vpage = visitor.new_page()
+
+    def go(path):
+        page.set_viewport_size({"width": 1280, "height": 900})
+        page.goto(url + path)
+        page.wait_for_load_state("networkidle")
+
+    def tidy():
+        page.evaluate("document.activeElement.blur(); window.scrollTo(0, 0)")
+
+    # Media.
+    go("/admin/structure/media")
+    shot(page, "03-media-types", height=700)
+    go("/admin/content/media-grid")
+    shot(page, "03-media-library-page", height=900)
+
+    # Departments.
+    go("/admin/structure/taxonomy/add")
+    page.fill("#edit-name", "Departments")
+    page.wait_for_timeout(800)
+    page.fill("#edit-description", "The shop's departments. Every product belongs to one, and its address starts with it.")
+    tidy()
+    shot(page, "03-vocabulary-add", height=900)
+    go("/admin/structure/taxonomy/manage/departments/overview")
+    shot(page, "03-departments", height=1250)
+
+    # Product and variation types.
+    go("/admin/commerce/config/product-types")
+    shot(page, "03-product-types", height=600)
+    go("/admin/commerce/config/product-types/add")
+    page.fill("#edit-label", "Merchandise")
+    page.wait_for_timeout(800)
+    page.fill("#edit-description", "Goods with the shop's name on them: the anniversary range, and what comes after it.")
+    tidy()
+    shot(page, "03-product-type-add", height=1050)
+    go("/admin/commerce/config/product-variation-types/merchandise/edit")
+    shot(page, "03-variation-type-edit", height=850)
+
+    # Fields.
+    go("/admin/commerce/config/product-types/merchandise/edit/fields")
+    shot(page, "03-manage-fields", height=650)
+    go("/admin/commerce/config/product-types/merchandise/edit/fields/add-field")
+    page.get_by_text("Reference", exact=True).first.click()
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(800)
+    page.locator(".ui-dialog input[name='label']").fill("Department")
+    page.get_by_text("Taxonomy term", exact=True).first.click()
+    page.wait_for_timeout(800)
+    page.evaluate("document.activeElement.blur()")
+    shot(page, "03-field-add-reference", height=1100)
+    go("/admin/commerce/config/product-types/merchandise/edit/fields/commerce_product.merchandise.field_department")
+    shot(page, "03-field-department", height=1720)
+    go("/admin/commerce/config/product-variation-types/merchandise/edit/fields/commerce_product_variation.merchandise.field_images")
+    shot(page, "03-field-images", height=1920)
+
+    # Products.
+    go("/product/add/merchandise")
+    page.fill("#edit-title-0-value", "Enamel Mug")
+    page.locator(".ck-editor__editable").first.click()
+    page.keyboard.type("A white enamel mug with a green rim and the anniversary badge.")
+    page.select_option("select[name='field_department']", label="Gifts")
+    tidy()
+    shot(page, "03-product-add", height=950)
+    go("/product/4/variations")
+    shot(page, "03-variations-tab", height=750)
+    go("/product/4/variations/add")
+    page.fill("#edit-title-0-value", "Shopfront Print, A4 (21 × 29.7 cm)")
+    page.fill("#edit-sku-0-value", "ANN-PRINT-A4")
+    page.fill("input[name='price[0][number]']", "20.00")
+    tidy()
+    shot(page, "03-variation-add", height=1000)
+    page.get_by_role("button", name="Add media").click()
+    page.wait_for_selector(".media-library-widget-modal", timeout=30_000)
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(1000)
+    shot(page, "03-media-library-modal", height=1000)
+    go("/admin/commerce/products")
+    shot(page, "03-products", height=800)
+
+    # The product page as a visitor sees it, before it's tidied.
+    vpage.goto(url + "/product/4")
+    vpage.wait_for_load_state("networkidle")
+    shot(vpage, "03-product-page-before", height=1100)
+
+    # Step 05: the Add to cart form and the display.
+    use_step("03", "05")
+    go("/admin/commerce/config/order-item-types/default/edit/form-display/add_to_cart")
+    shot(page, "03-add-to-cart-form-display", height=1050)
+    go("/admin/commerce/config/product-types/merchandise/edit/display/default")
+    shot(page, "03-manage-display", height=1150)
+    vpage.set_viewport_size({"width": 1280, "height": 900})
+    vpage.goto(url + "/product/4")
+    vpage.wait_for_load_state("networkidle")
+    shot(vpage, "03-product-page", height=900)
+    vpage.select_option("select[name='purchased_entity[0][variation]']", label="Shopfront Print, A2 (42 × 59.4 cm)")
+    vpage.wait_for_timeout(2500)
+    vpage.evaluate("document.activeElement.blur()")
+    shot(vpage, "03-product-page-a2", height=900)
+
+    # Step 06: addresses.
+    use_step("03", "06")
+    go("/admin/config/search/path/patterns/add")
+    page.select_option("#edit-type", "canonical_entities:commerce_product")
+    page.wait_for_load_state("networkidle")
+    page.wait_for_selector("input[name='pattern']")
+    page.wait_for_timeout(800)
+    page.fill("input[name='pattern']", "[commerce_product:field_department:entity:name]/[commerce_product:title]")
+    page.fill("#edit-label", "Products")
+    page.wait_for_timeout(800)
+    tidy()
+    shot(page, "03-pathauto-pattern", height=1300)
+    go("/admin/config/search/path/update_bulk")
+    shot(page, "03-bulk-generate", height=900)
+    go("/admin/config/search/path")
+    shot(page, "03-url-aliases", height=880)
+    visitor.close()
+    context.close()
+
+
 WALKS = {
     "02": walk_02,
+    "03": walk_03,
 }
 
 
