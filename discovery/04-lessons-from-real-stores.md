@@ -1,6 +1,6 @@
 # Lessons from real stores
 
-What the author's own Commerce sites teach, collected 2026-12-22 from their `composer.json`, exported config, custom modules and docs. **Background only:** the books never mention the author's own projects or clients without their explicit OK (a standing rule from Books 1–2). The lessons go into the book as generic problems and solutions.
+What the author's own Commerce sites teach, collected 2026-12-22 from their `composer.json`, exported config, custom modules and docs. **Background only:** the books never mention the author's own projects or clients without their explicit OK (a standing rule from Books 1–2). The lessons go into the book as generic problems and solutions. The author's decision (2027-01-01): the car-parts store, the board-game association and the musician's sites are never named; the lesson studio may be, because it will become a module on drupal.org.
 
 ## The sites
 

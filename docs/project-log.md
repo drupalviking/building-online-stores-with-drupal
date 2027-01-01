@@ -20,11 +20,19 @@
 - The founder is **Patrick Dunmore**, with four daughters: **Mary, Margaret, Bridget and Niamh** (Niamh for its pronunciation). The author searched for "Dunmore & Daughters" and found nothing, nor did our web search.
 - Founded in **1937**, so the web store is built for the 90th anniversary (2027). The town: **Clooraghan**, Co. Clare (fictional, after the *clúracán*). Claude picked the rest at the author's request: the daughters' departments, and the fourth generation, the cousins Aoife (pantry), Orla (clothing), Ciarán (books and records) and Saoirse (computers, downloads, the web store: the reader's client).
 
-## Resume here (2026-12-26)
+## Resume here (2027-01-01)
 
-Discovery is done up to the outline. Decided: Drupal 11 + Commerce 3.4, Drupal core only, one chapter per department, Starterkit theme of our own with the basics supplied from the book's code, Ireland with a second UK store, no multilingual chapter, companion modules published on drupal.org, the store Dunmore & Daughters (Clooraghan, 1937, the 90th anniversary in 2027). Next: the author reads the back story and the outline (`discovery/02-draft-outline.md`), the open questions in `backlog.md` get answered, then the repository is set up like Book 2's.
+Discovery is done and the grilling questions are answered (see "2027-01-01 – Scope decisions"). Next: revise the outline and the size estimate for the new scope (tickets, donations and services departments, Stripe and PayPal in full, Chapter 9 possibly split), check each companion module candidate for an existing module to contribute to, then set the repository up like Book 2's when the author says go.
 
 ## 2026-12-26 – Title and repository
 
 - The title is **Building Online Stores with Drupal** (the author), matching Book 1's *Building Websites with Drupal*; "Creating Commerce Sites with Drupal" was the working title. The repository and folder are named after it: `building-online-stores-with-drupal`.
 - Git repository initialized; the first commit (the discovery documents) is on `main`, by the author's choice.
+
+## 2027-01-01 – Scope decisions
+
+- The author wants the book to cover almost everything, with context, because that's missing from so many books. All three optional departments go in: tickets, donations ("choose your price") and services (bookings, lessons, gift cards).
+- Payments: Stripe and PayPal, both as full sections (not PayPal in a box), plus the manual gateway. If Chapter 9 grows too long, it is split in two.
+- Companion modules are no issue for this book. Contributing to an existing module comes first (patch, Drupal 11 port, co-maintainership); a new module only when that's better. Each module gets its own git repository and goes on drupal.org in the end.
+- Product photos as proposed: Commons/Openverse plus the author's own; fictional books, records and brands.
+- The author's real stores: the problems found on them go into the book in general terms; the car-parts store, the board-game association and the musician's sites are not named. The lesson studio may be named, because it will become a module on drupal.org when done.
