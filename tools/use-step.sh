@@ -17,8 +17,8 @@
 # The test site is a DDEV project outside this repository (tools/setup.sh).
 # DDEV only mounts a project's own folder into its container, so the files are
 # copied. The configuration folder is replaced as a whole (rsync --delete).
-# A step only has Composer files, patches and custom code when it changes
-# them: those come from the newest step, up to this one, that has them (then
+# A step only has Composer files, patches, custom code, the settings files and
+# the .gitignore when it changes them: those come from the newest step, up to this one, that has them (then
 # `composer install`, when the Composer files changed). Then the configuration is imported
 # (`dr config:import`), and the caches rebuilt.
 #
@@ -51,7 +51,9 @@ if [[ "${1:-}" == start ]]; then
   # codebase. (Drupal won't uninstall a module while there's content for it,
   # such as the store, so going back with an import doesn't work.)
   copy() { rsync -a --no-times --checksum "$@"; }
-  copy code/start/composer.json code/start/composer.lock "$SITE_DIR/"
+  copy code/start/composer.json code/start/composer.lock code/start/.gitignore "$SITE_DIR/"
+  chmod u+w "$SITE_DIR/web/sites/default" "$SITE_DIR"/web/sites/default/settings*.php 2>/dev/null || true
+  copy code/start/web/sites/default/settings.php code/start/web/sites/default/settings.local.php "$SITE_DIR/web/sites/default/"
   copy --delete code/start/config/sync/ "$SITE_DIR/config/sync/"
   rm -rf "${SITE_DIR:?}/patches" "${SITE_DIR:?}/web/modules/custom" "${SITE_DIR:?}/web/themes/custom"
   cd "$SITE_DIR"
@@ -111,6 +113,15 @@ if ! cmp -s "$REPO/$composer_from/composer.lock" "$SITE_DIR/composer.lock"; then
   composer_changed=1
   removes=$(removed_packages "$SITE_DIR/composer.lock" "$REPO/$composer_from/composer.lock")
 fi
+# Single files a step carries only when it changes them.
+for file in .gitignore web/sites/default/settings.php web/sites/default/settings.local.php; do
+  from=$(latest_with "$file")
+  if [[ -n "$from" ]]; then
+    mkdir -p "$(dirname "$SITE_DIR/$file")"
+    chmod u+w "$(dirname "$SITE_DIR/$file")" "$SITE_DIR/$file" 2>/dev/null || true
+    copy "$from/$file" "$SITE_DIR/$file"
+  fi
+done
 for custom in patches web/modules/custom web/themes/custom; do
   from=$(latest_with "$custom")
   if [[ -n "$from" ]]; then

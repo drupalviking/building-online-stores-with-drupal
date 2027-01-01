@@ -6,6 +6,8 @@ That's this chapter. We start from nothing and end with a store in the admin pag
 
 - A new Drupal 11 site in DDEV, built with Composer and installed in the browser.
 - Drupal's new command-line tool, `dr`, and what happened to Drush.
+- Settings for every computer: `settings.php` and `settings.local.php` in git, and the secrets outside it.
+- The project in git.
 - The site's country and the first day of the week, set before Commerce arrives (and why the order matters).
 - Drupal Commerce with Composer: what comes with it, and what each part does.
 - Commerce's modules: which we turn on now, and which wait for their own chapters.
@@ -59,16 +61,35 @@ The second command adds **Drush**, the command-line tool most Drupal developers 
 >
 > We use `dr` because it's where Drupal is going: on Drupal 12, Drush 15 is the only Drush there is. DDEV knows about it, so `ddev dr` runs it inside the container.
 
-### The configuration folder
+### Settings for every computer
 
-Drupal keeps the site's setup, its *configuration*, in the database, and can export it to files: one YAML file for each piece, such as the site's name, a content type, a view, or (soon) a currency. The book's steps are exactly that: the configuration of the store after each section, in files.
+Drupal reads its settings from `web/sites/default/settings.php`: where the database is, where the configuration files go, which addresses the site answers to. `ddev start` made one for us, a long copy of Drupal's example file with DDEV's database settings included at the end. It works, but we'll replace it with something we can keep in git and use on every computer the store runs on: yours, a staging server, and the live server.
 
-Drupal needs to know where that folder is. By default, DDEV puts it in `web/sites/default/files/sync`, inside the web root, where it doesn't belong: configuration isn't for the public. Put it next to `web/` instead. Open `web/sites/default/settings.php` and add this at the end:
+The idea is to split the settings by where they belong:
 
-<!-- include: code/chapter02/snippets/settings-config-sync.php as=web/sites/default/settings.php -->
+- **`settings.php`** holds what every copy of the site shares, and **never a secret**: no database password, no API key. That's why it can go in git. At the end, it picks the settings file for the computer it's running on.
+- **`settings.local.php`** holds the settings for development, on DDEV: show every error, don't bundle CSS and JavaScript, answer to DDEV's addresses. It has no secrets either, and goes in git too, so everyone working on the store develops with the same settings.
+- **`settings.ddev.php`** is DDEV's own: the database and the *hash salt* (a random string Drupal uses to make one-time links and tokens hard to guess). DDEV writes it, and it stays out of git.
+- **`settings.production.php`**, and `settings.staging.php` if there's a staging server, hold the live site's database, its hash salt and any API keys. They're made on the servers when the store goes live, never leave them, and never go in git. That's in the going-live chapter, at the end of the book.
 
-`../config/sync` is relative to `web/`, so the folder is `config/sync/` in the project, next to `web/`, `vendor/` and `composer.json`. Drupal makes it when you export for the first time.
+Replace `web/sites/default/settings.php` with this. (If your editor says the file is read-only, make it writable first, with `chmod u+w web/sites/default web/sites/default/settings.php`.)
 
+<!-- include: code/start/web/sites/default/settings.php -->
+
+From the top:
+
+- **`config_sync_directory`**: Drupal keeps the site's setup, its *configuration*, in the database, and can export it to files: one YAML file for each piece, such as the site's name, a content type, a view, or (soon) a currency. This is the folder they go to, `config/sync/` next to `web/`, outside the web root: configuration isn't for the public. (DDEV would otherwise put it in `web/sites/default/files/sync`.) The book's steps are exactly those files, after each section.
+- **`file_private_path`**: private files, which Drupal serves only to those allowed to see them, outside the web root too. The store needs them later for downloads that only buyers may have, and for invoices.
+- **`update_free_access`** and the lines after it are Drupal's usual settings, the same as in Drupal's example file.
+- **The end** picks the environment. On DDEV (DDEV sets `IS_DDEV_PROJECT`), it includes DDEV's file and then ours, so ours wins where both set something. On a server where `STAGING_SERVER` is set, it includes the staging settings. Anywhere else, it's the live site.
+
+Then make `web/sites/default/settings.local.php`:
+
+<!-- include: code/start/web/sites/default/settings.local.php -->
+
+Two things in it are worth a closer look. The settings are **overrides**: Drupal uses them instead of what's in the configuration, without changing the configuration itself. So aggregation is off on your computer, and on in the exported configuration, where the live site reads it. And the three **cache** lines are there but switched off with `//`. Many Drupal developers turn Drupal's caches off while they build. For a store, we'd rather keep them on: carts, prices that differ from customer to customer, and pages that differ from store to store all depend on Drupal's caching being right, and we want to see the caching the live site will have. Turn them off for an afternoon of work on templates, if it helps, and back on before you test the store.
+
+### Installing in the browser
 ### Installing in the browser
 
 Now open the site:
@@ -116,6 +137,23 @@ Two things are new here if you last installed Drupal a while ago. The admin menu
 > **Try it:** Open the site in a private window, where you aren't logged in. The front page says **Access denied**: the welcome page is for the site's administrators, and a new site's front page points to it. That's fine while we build. The store gets a front page of its own when we theme it, in Part 5.
 
 The warning at the top of the page, about write permissions on `sites/default`, is about servers: on a live site, the web server shouldn't be able to change its own settings. On DDEV, you can leave it.
+
+### Into git
+
+The project is a folder of code and configuration, and from now on we keep it in **git**, so every change to the store can be seen, undone, and sent to the live server later. Not everything in the folder belongs in git, though: the code Composer downloads (Drupal core, contributed modules, `vendor/`) comes back with `composer install`, uploaded files are content, and the environment settings with secrets must never be in a repository. A `.gitignore` file at the top of the project lists what stays out:
+
+<!-- include: code/start/.gitignore -->
+
+Save it as `.gitignore` in the project folder (next to `composer.json`), export the configuration for the first time, and make the first commit:
+
+```bash
+ddev dr config:export -y
+git init
+git add .
+git commit -m "A new Drupal site for Dunmore & Daughters"
+```
+
+`git status` before the commit shows what goes in: `composer.json` and `composer.lock`, DDEV's `.ddev/config.yaml`, `config/sync/`, and the two settings files. Drupal core, the modules and `settings.ddev.php` don't. From here on, commit at the end of each section, or whenever the store works and you'd like to keep it that way.
 
 ## Before Commerce: the country
 
@@ -364,8 +402,8 @@ The store is content, so step 02 brings it with a small PHP script, `content.php
 
 You don't need the steps to follow the book: you build the same store in the browser as you read. They're there for when something goes wrong and you want to compare, or when you want to start in the middle. The book's repository has two tools for that:
 
-- `tools/setup.sh` builds the book's test site, `dunmore-and-daughters`, next to the book's folder, as this chapter starts it: Drupal installed, no Commerce yet. Because Drush 15 has no `site:install`, it installs Drupal with a short script of its own (`tools/install.php`) that calls Drupal's installer the way Drush used to.
-- `tools/use-step.sh` puts a step on the test site: `tools/use-step.sh 02 02` gives you the site at the end of this chapter. It copies the step's files in, runs `composer install` if the code changed, imports the configuration, and runs the step's `content.php`.
+- `tools/setup.sh` builds the book's test site, `dunmore-and-daughters`, next to the book's folder, as this chapter starts it: Drupal installed with the settings files and `.gitignore` from this chapter, in a git repository, with no Commerce yet. Because Drush 15 has no `site:install`, it installs Drupal with a short script of its own (`tools/install.php`) that calls Drupal's installer the way Drush used to.
+- `tools/use-step.sh` puts a step on the test site: `tools/use-step.sh 02 02` gives you the site at the end of this chapter. It copies the step's files in (the configuration, and the Composer files, settings files and our own code from the newest step that changed them), runs `composer install` if the code changed, imports the configuration, and runs the step's `content.php`.
 
 > **A word of warning about configuration imports.** `use-step.sh` imports configuration with `dr config:import`, and an import makes the site's configuration exactly what's in the folder: anything the site has that the folder doesn't is deleted. That's what we want on a test site that only exists for the book. On a real site, never import without checking first what would change (`dr config:status`), and never with configuration you haven't exported from that site. We come back to this, at length, when the store goes live.
 
@@ -406,7 +444,8 @@ In this chapter, we built the site the rest of the book stands on, and set up th
 
 - Make a Drupal 11 site in DDEV with Composer, and install it in the browser.
 - Use `dr`, Drupal's command-line tool, with the commands Drush 15 adds to it.
-- Keep the site's configuration in `config/sync/`, outside the web root.
+- Split the settings into `settings.php` and `settings.local.php`, both in git and without secrets, and keep the configuration in `config/sync/`, outside the web root.
+- Keep the project in git, with a `.gitignore` that leaves out Composer's code, uploaded files and the settings that hold secrets.
 - Set the site's country before Commerce arrives, so the store starts with the right currency and prices are written the local way.
 - Add Drupal Commerce with Composer, and explain what each of its dependencies does.
 - Turn on Commerce's modules, and say which ones wait for later chapters and why.

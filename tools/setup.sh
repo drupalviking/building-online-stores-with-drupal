@@ -14,8 +14,9 @@
 #   1. a new DDEV project (PHP 8.4, MariaDB) with code/start/'s composer.json
 #      and composer.lock, and `composer install`: the same versions of Drupal
 #      and Drush the book was written with;
-#   2. settings.php with the configuration folder outside the web root
-#      (config/sync/, next to web/);
+#   2. the book's settings.php and settings.local.php (DDEV writes its own
+#      settings.ddev.php, which settings.php includes), the .gitignore, and
+#      `git init`;
 #   3. Drupal installed from code/start/config/sync/ with tools/install.php,
 #      so the site has the same UUIDs as the book's steps and their
 #      configuration imports cleanly (Drush 15 has no site:install);
@@ -48,7 +49,9 @@ fi
 
 echo "== $PROJECT in $DIR"
 mkdir -p "$DIR"
-cp code/start/composer.json code/start/composer.lock "$DIR/"
+cp code/start/composer.json code/start/composer.lock code/start/.gitignore "$DIR/"
+mkdir -p "$DIR/web/sites/default"
+cp code/start/web/sites/default/settings.php code/start/web/sites/default/settings.local.php "$DIR/web/sites/default/"
 mkdir -p "$DIR/config"
 cp -R code/start/config/sync "$DIR/config/sync"
 mkdir -p "$DIR/book-tools"
@@ -60,16 +63,10 @@ ddev config --project-type=drupal11 --docroot=web --php-version=8.4 \
 ddev start
 ddev composer install --no-interaction
 
-# DDEV makes settings.php on start (with its own settings.ddev.php for the
-# database). The configuration folder goes outside the web root.
-chmod u+w web/sites/default web/sites/default/settings.php
-if ! grep -q "config/sync" web/sites/default/settings.php; then
-  cat >> web/sites/default/settings.php <<'SETTINGS'
-
-// The site's configuration, outside the web root (the book's steps import it).
-$settings['config_sync_directory'] = '../config/sync';
-SETTINGS
-fi
+# The project is a git repository, as Chapter 2 has the reader make it.
+git init -q 2>/dev/null || true
+# The book's own helper scripts on the test site stay out of it.
+echo "/book-tools/" >> .git/info/exclude
 
 ddev exec php book-tools/install.php --existing-config
 ddev dr cache:rebuild

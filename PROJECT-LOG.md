@@ -10,9 +10,10 @@ Read this first when picking the work up in a new session.
 
 ### Resume here (2027-01-01)
 
-- **Chapter 2 drafted (2027-01-01)** on `feature/chapter-02-installing-commerce`, waiting for the author's review: `manuscript/02-installing-commerce.md` (about 6,100 words, 15 screenshots). The grilling: all of Claude's recommendations, plus the OK for `use-step.sh` to import configuration on the test site. Then, during the work: **Drush 15 and `dr`** throughout, not Drush 13 (the author: "we work with things going forward rather than pinning backwards").
+- **Chapter 2 drafted (2027-01-01)** on `feature/chapter-02-installing-commerce`, waiting for the author's review: `manuscript/02-installing-commerce.md` (about 6,900 words, 15 screenshots). The grilling: all of Claude's recommendations, plus the OK for `use-step.sh` to import configuration on the test site. Then, during the work: **Drush 15 and `dr`** throughout, not Drush 13 (the author: "we work with things going forward rather than pinning backwards").
 - **The test site exists**: `../dunmore-and-daughters` (see "The store's site"), with `tools/setup.sh`, `tools/install.php`, `tools/use-step.sh` and `tools/screenshots.py`. Steps `code/chapter02/steps/01-commerce` and `02-the-store` tested from `start`, forward and back.
 - **Found while building** (all in the chapter): Drupal 11.5's installer doesn't ask for the country any more, and Commerce imports the default country's currency on install (the US dollar when there's none), so the country is set first; the Standard profile's new welcome page is the front page, and visitors get Access denied; Drush 15 has no `site:install`, `user:login` or `cex`, takes module lists with commas, and `config:set` asks for confirmation; the first store's currency isn't preselected.
+- **Reworked the same day (2027-01-01)** at the author's request: the settings layout of the author's own projects (see Decisions), in `code/start/` (`settings.php`, `settings.local.php`, `.gitignore`); the chapter's settings section rewritten, and "Into git" added; `setup.sh` and `use-step.sh` copy the settings files and `.gitignore` (inherited like the Composer files); the test site rebuilt from nothing, the steps tested forward, back and forward, and the screenshot walk rerun with the new settings.
 - **Next:** the author reviews Chapter 2. Then Chapter 3, Products and Variations (grill first).
 - **Chapter 1** was reviewed the same day with no changes; its facts and sources are in the History.
 
@@ -54,6 +55,7 @@ Same as the other books.
 - [x] `tools/use-step.sh` may run `dr config:import` on the book's test site without asking each time; only that site. (2027-01-01, Chapter 2's grilling)
 - [x] The test site: PHP 8.4, MariaDB 11.8, `admin` / `12345`, configuration in `config/sync/` outside the web root; a step carries all of the configuration, and the Composer files and custom code only when they change; content comes from a step's `content.php`. (2027-01-01)
 - [x] Commerce Kickstart and Commerce's recipes explained in Chapter 2, not installed: the book builds by hand. (2027-01-01)
+- [x] Settings like the author's own projects: a short `settings.php` (shared settings, no secrets, `config_sync_directory` and `file_private_path` outside the web root) that includes `settings.ddev.php` + `settings.local.php` on DDEV, `settings.staging.php` when `STAGING_SERVER=true`, otherwise `settings.production.php`; `settings.php` and `settings.local.php` in git; staging and production made on the servers at go-live (Chapter 34), never in git. `settings.local.php` keeps the cache lines commented out (a store depends on caching), with the reason. The reader's project goes into git in Chapter 2, with a `.gitignore`. The book doesn't name the company the layout comes from. (2027-01-01, the author: yes to all)
 
 ## History
 
