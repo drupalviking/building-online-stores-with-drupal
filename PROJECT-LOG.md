@@ -14,7 +14,8 @@ Read this first when picking the work up in a new session.
 - **The test site exists**: `../dunmore-and-daughters` (see "The store's site"), with `tools/setup.sh`, `tools/install.php`, `tools/use-step.sh` and `tools/screenshots.py`. Steps `code/chapter02/steps/01-commerce` and `02-the-store` tested from `start`, forward and back.
 - **Found while building** (all in the chapter): Drupal 11.5's installer doesn't ask for the country any more, and Commerce imports the default country's currency on install (the US dollar when there's none), so the country is set first; the Standard profile's new welcome page is the front page, and visitors get Access denied; Drush 15 has no `site:install`, `user:login` or `cex`, takes module lists with commas, and `config:set` asks for confirmation; the first store's currency isn't preselected.
 - **Reworked the same day (2027-01-01)** at the author's request: the settings layout of the author's own projects (see Decisions), in `code/start/` (`settings.php`, `settings.local.php`, `.gitignore`); the chapter's settings section rewritten, and "Into git" added; `setup.sh` and `use-step.sh` copy the settings files and `.gitignore` (inherited like the Composer files); the test site rebuilt from nothing, the steps tested forward, back and forward, and the screenshot walk rerun with the new settings.
-- **Next:** the author reviews Chapter 2. Then Chapter 3, Products and Variations (grill first).
+- **Chapter 2 reviewed (2027-01-01)**: the author likes everything and kept it as drafted, including the tools section in the chapter, the Kickstart section and the practice-site exercise.
+- **Next:** the author pushes and merges `feature/chapter-02-installing-commerce`. Then Chapter 3, Products and Variations (grill first).
 - **Chapter 1** was reviewed the same day with no changes; its facts and sources are in the History.
 
 ## How we work
@@ -59,7 +60,9 @@ Same as the other books.
 
 ## History
 
-### 2027-01-01 – Chapter 2 drafted
+### 2027-01-01 – Chapter 2 drafted and reviewed
+
+- Reviewed by the author the same day, with no changes.
 
 - `manuscript/02-installing-commerce.md`, steps `01-commerce` (Commerce 3.4.2 with Composer, Product/Cart/Checkout and their dependencies turned on, Ireland as the default country, Monday as the first day) and `02-the-store` (the store, from `content.php`).
 - New tools: `setup.sh`, `install.php`, `use-step.sh`, `screenshots.py` (with a walk for Chapter 2 that empties the test site's database, installs in the browser and puts the snapshot back). `code/start/` holds the site before Chapter 2 (Drupal 11.5.1, Drush 15.0.1), with Minimal as the profile in its configuration because Drupal can't install Standard from configuration (Standard has a `hook_install()`).
