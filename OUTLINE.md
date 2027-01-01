@@ -9,7 +9,7 @@ What goes in each chapter: the living outline, copied from `discovery/02-draft-o
 - **Contrib health.** Every contrib module gets a box: its version, Drupal 11/12 status, who maintains it, and what to do if it stalls (`research/commerce-ecosystem.md`).
 - **Dates in 2037.** Every upcoming date (lessons, the céilí, preorder release dates) is in 2037, so it stays upcoming for years, as in Book 2; a box says why (`research/time-slots-and-tickets.md`). Decided by the author, 2027-01-01.
 - **Test mode.** Nothing real is ever charged; every gateway is in test or sandbox mode, and the book says how to tell.
-- **The store theme grows from Part 5**, but every earlier chapter ends with how its screens look in Olivero, so Part 5 has a "before".
+- **The store theme grows from Part 5**, but every earlier chapter ends with how its screens look in Default Admin (Drupal 11.5's Standard turns on no front-end theme, and Olivero is deprecated), so Part 5 has a "before".
 
 ## Part 1: Foundations
 

@@ -53,7 +53,7 @@ SHOTS = {
     # 02: on step 02 (tools/use-step.sh 02 02). The rest of the chapter is the
     # walk below.
     "02": [
-        ("olivero", "02-store-olivero", "/store/1", 1280, 900, True),
+        ("store-page", "02-store-page", "/store/1", 1280, 900, True),
     ],
 }
 

@@ -145,7 +145,7 @@ The book is in six parts.
 
 **Part 4, Finding products**, builds the catalog with Views, then search with Search API, then facets: size and color for clothes, format for books and records, specifications for computer parts, and price everywhere.
 
-**Part 5, The store theme**, gives the store a look of its own, a theme made from Drupal core's Starterkit. The general parts of the theme (the layout, header, footer, typography and colors) come ready-made with the book's code, so these chapters spend their pages on Commerce's own parts: product pages, product cards, the mini-cart, the cart, checkout and the emails. Until then, the store runs on Olivero, Drupal's default theme, and every chapter shows what its screens look like there.
+**Part 5, The store theme**, gives the store a look of its own, a theme made from Drupal core's Starterkit. The general parts of the theme (the layout, header, footer, typography and colors) come ready-made with the book's code, so these chapters spend their pages on Commerce's own parts: product pages, product cards, the mini-cart, the cart, checkout and the emails. Until then, the store's public pages use Default Admin, the one theme Drupal 11.5 turns on, and every chapter shows what its screens look like there.
 
 **Part 6, Running the store**, covers customers and their accounts, importing products, connecting the store to an accounting system, a **second store in the UK** (with its own currency, warehouse and tax rules), and going live.
 

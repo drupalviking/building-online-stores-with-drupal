@@ -101,7 +101,7 @@ ddev launch
 Drupal isn't installed yet, so the browser opens Drupal's installer. It's a short one on DDEV, because DDEV has told Drupal about the database already:
 
 1. **Choose language**: English, then **Save and continue** (Figure 2.1).
-2. **Choose profile**: **Standard**, then **Save and continue** (Figure 2.2). Standard gives us the usual starting point: the Article and Basic page content types, the Olivero and Claro themes, and the admin menu. *Minimal* would leave us to add all of that ourselves, and *Umami* is a demonstration site.
+2. **Choose profile**: **Standard**, then **Save and continue** (Figure 2.2). Standard gives us a working base: the admin sidebar, text formats with an editor, the administrator and content editor roles, taxonomy, Views, and the new **Default Admin** theme, which Drupal 11.5 uses for the public pages too. If you've installed Drupal before, you'll notice what's gone: Standard no longer makes the Article and Basic page content types or the Tags vocabulary, and it doesn't turn on a front-end theme. Those are now *recipes* that come with core, added when a site needs them, and the Olivero and Claro themes are on their way out of core. That suits a store: we add what it needs, starting with media in Chapter 3, and our own theme comes in Part 5. *Minimal* would leave us to add even the base ourselves, and *Umami* is a demonstration site.
 3. **Verify requirements** and **Set up database** go by on their own: DDEV has everything Drupal checks for.
 4. **Install site** shows a progress bar while Drupal installs its modules.
 5. **Configure site** (Figure 2.3): the site's name and email, and the first user, the site's administrator.
@@ -434,7 +434,7 @@ Every chapter until the store's theme in Part 5 ends with a look at what its scr
 
 The store has a page of its own, though, at `/store/1` (Figure 2.15). Only administrators can see it: visitors don't need a store page, because they see the store through its products. It shows the store's address, in Ireland's format, in the admin theme.
 
-![The store's own page, Dunmore & Daughters, with its address: Main Street, Clooraghan, Co. Clare, Ireland, and a Published label at the top](images/02-store-olivero.png)
+![The store's own page, Dunmore & Daughters, with its address: Main Street, Clooraghan, Co. Clare, Ireland, and a Published label at the top](images/02-store-page.png)
 
 *Figure 2.15: The store's own page, for the store's staff.*
 

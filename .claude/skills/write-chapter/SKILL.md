@@ -69,7 +69,7 @@ Every upcoming date in the book (lessons, workshops, the céilí, preorder relea
 - **Fields or attributes?** Every department asks it again: attributes for what the customer chooses, fields for what describes the product.
 - **Contrib health** (above).
 - **Test mode** (above).
-- **The store theme** comes in Part 5; until then, every chapter ends with how its screens look in Olivero, so Part 5 has a "before".
+- **The store theme** comes in Part 5; until then, every chapter ends with how its screens look in Default Admin, the only theme Drupal 11.5's Standard turns on (Olivero and Claro are deprecated), so Part 5 has a "before". Standard 11.5 also makes no content types or Tags vocabulary: those are core recipes now.
 
 ## 5. The test site and the code
 
