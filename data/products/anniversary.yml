@@ -53,15 +53,15 @@ products:
       The shopfront, drawn for the ninetieth, printed on heavy matt paper.
       Three sizes, unframed.
     variations:
-      - title: A4 (21 × 29.7 cm)
+      - title: 'Shopfront Print, A4 (21 × 29.7 cm)'
         sku: ANN-PRINT-A4
         price: '20.00'
         image: ann-print.png
-      - title: A3 (29.7 × 42 cm)
+      - title: 'Shopfront Print, A3 (29.7 × 42 cm)'
         sku: ANN-PRINT-A3
         price: '30.00'
         image: ann-print.png
-      - title: A2 (42 × 59.4 cm)
+      - title: 'Shopfront Print, A2 (42 × 59.4 cm)'
         sku: ANN-PRINT-A2
         price: '45.00'
         image: ann-print.png
