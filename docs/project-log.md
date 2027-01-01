@@ -49,3 +49,7 @@ Discovery is done and the grilling questions are answered (see "2027-01-01 – S
 - `research/time-slots-and-tickets.md`. No new companion module needed for these: `commerce_timeslots` (Drupal 11, 9 installs, open bugs) for the pantry's delivery slots, to contribute fixes to; `commerce_registration` 3.4.0 on Entity Registration for tickets and dated lessons (shared capacity to test); PDF tickets with Entity Print and Barcodes, or `commerce_ticketing` once ported to Drupal 11 (a contribution: #3428512); `commerce_bat` (3.0.0-rc4, 4 installs) in a box for booked time slots.
 - Dates: Book 2's upcoming hikes expired within weeks and had to move to 2037. Proposed: every upcoming date in this book in 2037 (clear of the year-2038 timestamp limit, matching Book 2), the céilí as the store's centenary céilí in 2037, and a box explaining it. Awaiting the author.
 - The author decided: 2037 and the centenary céilí. `commerce_bat`: they tried it once on a real store and it didn't work there, but it's still worth researching and trying.
+
+## 2027-01-01 – Client names out of the repository
+
+- Before the first push, the author's client sites' names and local paths were removed from the documents and from the whole git history (rewritten; nothing had been pushed). The Icelandic payment gateway, `commerce_valitor` (Commerce Rapyd), may be named (the author), but not the store that uses it.
