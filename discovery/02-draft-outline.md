@@ -7,6 +7,7 @@ A chapter-by-chapter plan, proposed 2026-12-22 and revised 2027-01-01 after the 
 **Running threads:**
 - **Fields or attributes?** Every department asks it again; Chapter 4 gives the rule, Chapter 17 shows what happens when it's ignored.
 - **Contrib health.** Every contrib module gets a box: its version, Drupal 11/12 status, who maintains it, and what to do if it stalls (`research/commerce-ecosystem.md`).
+- **Dates in 2037.** Every upcoming date (lessons, the céilí, preorder release dates) is in 2037, so it stays upcoming for years, as in Book 2; a box says why (`research/time-slots-and-tickets.md`). Decided by the author, 2027-01-01.
 - **Test mode.** Nothing real is ever charged; every gateway is in test or sandbox mode, and the book says how to tell.
 - **The store theme grows from Part 5**, but every earlier chapter ends with how its screens look in Olivero, so Part 5 has a "before".
 
@@ -45,7 +46,7 @@ A chapter-by-chapter plan, proposed 2026-12-22 and revised 2027-01-01 after the 
 | 18 | Downloads: Files and Licenses | `commerce_file` and `commerce_license`: selling files, download limits, licenses that grant a role, software keys, orders with nothing to ship. | 7,000 |
 | 19 | Subscriptions and Gift Cards | `commerce_recurring` (plans, billing periods, trials, dunning), gift cards (`commerce_giftcard`): selling, redeeming, balances, gift cards as a payment in checkout. | 7,000 |
 | 20 | Services: Lessons and Workshops | Selling time rather than things: Orla's knitting lessons and Aoife's bread and coffee workshops. Lessons as products with dates and seats, booking a time slot, selling access to online lessons with the **lesson studio** module (the author's, to be published on drupal.org, and named in the book), gift cards for lessons (from Chapter 19), cancellations and rescheduling, orders with nothing to ship. | 7,000 |
-| 21 | Tickets: the Anniversary Céilí | The 90th anniversary's céilí in Clooraghan's hall: event tickets as a product type (adult, child, family), a capacity shared across ticket types (`commerce_registration` or shared stock: compared), attendee details in checkout, a PDF ticket with a QR code attached to the receipt email (Entity Print), checking tickets at the door, sold out and waiting lists. The problems come from real ticket stores, explained in general terms. | 7,000 |
+| 21 | Tickets: the Centenary Céilí | The store's centenary céilí in Clooraghan's hall in 2037, with tickets on sale ten years ahead: event tickets as a product type (adult, child, family), a capacity shared across ticket types (`commerce_registration` or shared stock: compared), attendee details in checkout, a PDF ticket with a QR code attached to the receipt email (Entity Print), checking tickets at the door, sold out and waiting lists. The problems come from real ticket stores, explained in general terms. | 7,000 |
 | 22 | Donations and "Choose Your Price" | The anniversary fund for the town hall's roof: a donation product where the customer sets the amount, suggested amounts, a minimum, no VAT on donations, a donation added in the cart ("round up"), recurring monthly donations with `commerce_recurring`, thank-you emails; "pay what you want" for the shop's photo pack in Downloads. | 6,000 |
 
 ## Part 4: Finding products
@@ -97,8 +98,9 @@ The author's decision (2026-12-22): where no contrib module exists, we write one
 | Perishables: best-before dates and delivery dates/time slots in checkout | No module exists for modern Commerce. | 14 |
 | Preorders | Only a Drupal 7 module exists. | 13, 15 |
 | Donations / "choose your price" | No healthy module: `commerce_choose_price` has no Drupal 11 stable (help it get one first), `commerce_donate` is unsupported, `commerce_recurring_donation_widget` is dev only. | 22 |
-| Time slots: delivery slots for the pantry and booked times for lessons | No module found yet; one module could serve both. To research. | 14, 20 |
-| Shared ticket capacity and PDF tickets | Check `commerce_registration` 3.4.0 and Entity Print first; maybe no new module. | 21 |
+| Delivery time slots | `commerce_timeslots` 1.1.1 does it on Drupal 11: contribute bug fixes, no new module (`research/time-slots-and-tickets.md`). | 14 |
+| Tickets and dated lessons | `commerce_registration` 3.4.0 (capacity, attendee details, waiting list); shared capacity across ticket types to test. PDF tickets: Entity Print and Barcodes, or `commerce_ticketing` once it's on Drupal 11: contribute its Drupal 11 port. No new module. | 20, 21 |
+| Booked time slots for lessons | `commerce_bat` (3.0.0-rc4, new, 4 installs) in a box; to research and try on a test site (the author, 2027-01-01). No new module. | 20 |
 | The lesson studio | The author's module, to be published on drupal.org; the book may name it. | 20 |
 | Shipping by weight tariff | `commerce_shipping_weight_tariff` exists but has no Drupal 11 release: help it get one (patch, co-maintainership) rather than write a new one. | 12 |
 
