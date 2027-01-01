@@ -8,14 +8,14 @@ Last updated: 2027-01-01.
 
 Read this first when picking the work up in a new session.
 
-### Resume here (2027-01-01)
+### Resume here (paused 2027-01-01)
 
-- **Chapter 3 drafted (2027-01-01)** on `feature/chapter-03-products-and-variations`, waiting for the author's review: `manuscript/03-products-and-variations.md` (about 6,500 words, 24 screenshots, steps `code/chapter03/steps/01-media` to `06-urls`, tested from `start` forward; the screenshot walk takes the site to step 04 and back to 06).
-- **Found while building** (all in the chapter or fixed): Drupal 11.5's Standard makes no content types or Tags and turns on no front-end theme (Default Admin for everything; Olivero and Claro deprecated), so Chapters 1 and 2, the outline and the skill were corrected; variations without attributes get nothing to choose from the Add to cart form's default widget (every customer got the first variation), fixed with the **Product variation title** widget on the Default order item type; a variation's title is what the cart and the order call the line, so the print's titles name the product too ("Shopfront Print, A4 (21 × 29.7 cm)"); `/cart` works already; `dr php:script` defines `$extra` (a test script set a title to an empty array).
-- **Chapter 1's figures** recolored (slate blue for sand), and the product drawings in cool neutrals, at the author's request (no warm beige).
-- **Author's answers (2027-01-01):** the Default order item type's widget stays for now, Chapter 4 decides; the hoodie moves to a Clothing product type in Chapter 4; the rough Default Admin "before" page stays; the Chapter 1 and 2 corrections go in the Chapter 3 PR. Pathauto's and Redirect's usage numbers (485,395 and 314,664) are in `data/numbers.yml`. Figures 3.10 and 3.11 had the sidebar's Configuration flyout over them; `shot()` now parks the mouse, and all 24 figures were checked against their captions.
-- **Next:** PR text for Chapter 3 (it carries the Chapter 1 and 2 corrections); the author pushes and merges. Then Chapter 4.
-- **Chapters 1 and 2** are reviewed and merged; their facts and sources are in the History.
+- **Where we are:** Chapters 1, 2 and 3 are written, reviewed and merged (PR #2, #3, #4; `main` at def7adc). Work paused here at the author's request; no branch is open and nothing is uncommitted.
+- **Next: Chapter 4, Attributes: the Clothing Department.** Ask the author for a "yes" before creating `feature/chapter-04-attributes-clothing` from `main`, then grill the chapter (`.claude/skills/write-chapter/SKILL.md`). Already decided for it: a Clothing product and variation type, and the Shopfront Hoodie moves to it from Merchandise; the chapter decides which products use which order item type, now that the attributes widget comes back (Chapter 3 put the **Product variation title** widget on the Default order item type for the print).
+- **The test site** `../dunmore-and-daughters` is at Chapter 3's last step (`code/chapter03/steps/06-urls`). `tools/use-step.sh start`, then the steps in order, rebuilds it from scratch; DDEV can be stopped (`ddev stop`) while the work rests.
+- **Screenshots** need the Python venv in Book 1's repository: `../developing-open-sourced-web-software-with-drupal/.venv/bin/python tools/screenshots.py <chapter>` (the system `python3` has no Playwright). Look at every shot against its caption after a retake, not a sample: Figures 3.10 and 3.11 once showed the sidebar's Configuration flyout (`shot()` now parks the mouse).
+- **Open before publication:** the README's "Check before publication" list (the drupal.org links in Chapter 3's *Want to know more?* are unchecked; drupal.org refuses automated requests, so the author checks them by hand).
+- **The series names:** 1 *Building Websites with Drupal*, 2 *Theming Drupal*, 3 *Extending Drupal*, 4 *Building Online Stores with Drupal*.
 
 ## How we work
 
@@ -63,7 +63,7 @@ Same as the other books.
 
 ## History
 
-### 2027-01-01 – Chapter 3 drafted
+### 2027-01-01 – Chapter 3 drafted, reviewed and merged
 
 - Grilled and answered (see Decisions). Drawings for the whole anniversary range instead of photos, in cool colors (the author). Steps `01-media` (core recipe), `02-departments`, `03-product-types`, `04-products` (from `data/products/anniversary.yml`; `use-step.sh` now copies `data/products/` to the site for `content.php`), `05-display`, `06-urls` (Pathauto 1.16.0, Redirect 1.14.0, Chaos Tools 4.1.2). Renaming a product leaves a 301 from the old alias, and renaming it back removes the loop (tested).
 - Corrections to merged chapters, on this branch: Chapter 2's sentence on what Standard installs; Chapter 1's "the store runs on Olivero"; Chapter 2's store figure renamed `02-store-page.png`; Chapter 1's figures recolored.
