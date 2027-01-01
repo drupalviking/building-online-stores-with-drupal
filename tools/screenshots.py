@@ -67,6 +67,11 @@ def shot(page, name, height=None):
     if height:
         page.set_viewport_size({"width": page.viewport_size["width"], "height": height})
         page.wait_for_timeout(400)
+    # Park the mouse in an empty corner: left over a menu, it opens a flyout
+    # (the admin sidebar's Configuration menu covered two of Chapter 3's shots).
+    size = page.viewport_size
+    page.mouse.move(size["width"] - 2, size["height"] - 2)
+    page.wait_for_timeout(300)
     page.wait_for_load_state("networkidle")
     page.evaluate("document.fonts.ready")
     page.screenshot(path=str(OUT / f"{name}.png"))
@@ -232,7 +237,7 @@ def walk_03(browser, url, tag):
     # Media.
     go("/admin/structure/media")
     shot(page, "03-media-types", height=700)
-    go("/admin/content/media")
+    go("/admin/content/media-grid")
     shot(page, "03-media-library-page", height=900)
 
     # Departments.

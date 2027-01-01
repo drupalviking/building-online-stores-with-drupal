@@ -62,7 +62,7 @@ The recipe turns on Media and Media Library, and adds:
 
 Go to **Structure > Media types** to see the new type (Figure 3.1). **Content > Media** lists the media items, empty for now (Figure 3.2 shows it later in the chapter, with the range's four pictures in it).
 
-![The Media types page, with one media type, Image, and its description: use local images for reusable media](images/03-media-types.png)
+![The Media types page, with one media type, Image, and its description, A locally hosted image file](images/03-media-types.png)
 
 *Figure 3.1: The Image media type, from core's recipe.*
 
@@ -114,9 +114,9 @@ Like the store in Chapter 2, terms are content, not configuration. `dr config:ex
 
 Go to **Commerce > Configuration > Product types** (Figure 3.5). There's one already: **Default**, which Commerce made when it was installed, with a variation type of the same name. We could use it. We don't, for two reasons. Its name says nothing about what it's for, and every product type in the store will get fields of its own (a book has an author and an ISBN, a coffee has a roast), so a type called Default would end up with everybody's fields. We leave it where it is, unused. It does no harm, and it's there if a module expects it.
 
-![The Product types page with one type, Default](images/03-product-types.png)
+![The Product types page with Commerce's Default type, and the Merchandise type this section adds](images/03-product-types.png)
 
-*Figure 3.5: The product type Commerce made when it was installed.*
+*Figure 3.5: The product types: Default, which Commerce made when it was installed, and Merchandise, which we add next.*
 
 A **product type** says what a kind of product has: its fields, its form, how its page looks, and which **variation types** its variations can be. A variation type says the same for the variations, plus one thing that matters later: which **order item type** a variation becomes when it's added to the cart. Product types and variation types are configuration, like a content type.
 
