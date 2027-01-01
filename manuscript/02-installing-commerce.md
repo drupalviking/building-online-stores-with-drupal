@@ -57,7 +57,7 @@ The second command adds **Drush**, the command-line tool most Drupal developers 
 > ddev dr cache:rebuild
 > ```
 >
-> Calling `drush` gives you a message that says to call `dr` instead. Most commands kept their names, and many their short forms (`dr cr` for `cache:rebuild`, `dr cim` for `config:import`), but not all: `cex` is gone, so we write `dr config:export` in full. Some commands are gone altogether: `site:install` and `user:login`, site aliases, and the commands for languages, fields and views. Many tutorials, and answers on forums, still say `drush`; put `dr` in its place, and it mostly works.
+> Calling `drush` gives you a message that says to call `dr` instead. Most commands kept their names, and many their short forms (`dr cr` for `cache:rebuild`, `dr cim` for `config:import`), but not all: `cex` is gone, so we write `dr config:export` in full. Some commands are gone altogether: `site:install`, site aliases, and the commands for languages, fields and views. Many tutorials, and answers on forums, still say `drush`; put `dr` in its place, and it mostly works.
 >
 > We use `dr` because it's where Drupal is going: on Drupal 12, Drush 15 is the only Drush there is. DDEV knows about it, so `ddev dr` runs it inside the container.
 
@@ -81,7 +81,7 @@ From the top:
 - **`config_sync_directory`**: Drupal keeps the site's setup, its *configuration*, in the database, and can export it to files: one YAML file for each piece, such as the site's name, a content type, a view, or (soon) a currency. This is the folder they go to, `config/sync/` next to `web/`, outside the web root: configuration isn't for the public. (DDEV would otherwise put it in `web/sites/default/files/sync`.) The book's steps are exactly those files, after each section.
 - **`file_private_path`**: private files, which Drupal serves only to those allowed to see them, outside the web root too. The store needs them later for downloads that only buyers may have, and for invoices.
 - **`update_free_access`** and the lines after it are Drupal's usual settings, the same as in Drupal's example file.
-- **The end** picks the environment. On DDEV (DDEV sets `IS_DDEV_PROJECT`), it includes DDEV's file and then ours, so ours wins where both set something. On a server where `STAGING_SERVER` is set, it includes the staging settings. Anywhere else, it's the live site.
+- **The end** picks the environment. On DDEV (DDEV sets `IS_DDEV_PROJECT`), it loads DDEV's file and then ours, so ours wins where both set something. On a server where `STAGING_SERVER` is set, it loads the staging settings. Anywhere else, it's the live site. `require` stops everything when a file isn't there, so `file_exists()` looks first: a file that's missing is skipped, and nothing breaks. If a site ever shows you Drupal's installer when it's installed already, check this first. The file with the database's address is probably missing.
 
 Then make `web/sites/default/settings.local.php`:
 
@@ -89,7 +89,6 @@ Then make `web/sites/default/settings.local.php`:
 
 Two things in it are worth a closer look. The settings are **overrides**: Drupal uses them instead of what's in the configuration, without changing the configuration itself. So aggregation is off on your computer, and on in the exported configuration, where the live site reads it. And the three **cache** lines are there but switched off with `//`. Many Drupal developers turn Drupal's caches off while they build. For a store, we'd rather keep them on: carts, prices that differ from customer to customer, and pages that differ from store to store all depend on Drupal's caching being right, and we want to see the caching the live site will have. Turn them off for an afternoon of work on templates, if it helps, and back on before you test the store.
 
-### Installing in the browser
 ### Installing in the browser
 
 Now open the site:

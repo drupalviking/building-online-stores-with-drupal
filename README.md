@@ -27,6 +27,7 @@ The text and images are licensed under the [Creative Commons Attribution-ShareAl
 | `design/` | Each chapter's figure sources (`chapterNN/figures.html`); the product drawings (`products/`, saved into `data/products/images/` with `tools/product_drawings.py`); later the store's brand for the theme: the logo (the shop sign), fonts with their licenses. |
 | `OUTLINE.md` | What goes in each chapter. |
 | `PROJECT-LOG.md` | Decisions, history, the store's site, open items, and the backlog. |
+| `cover/`, `tools/cover.py` | The covers: `python3 tools/cover.py` builds `cover.pdf` and `back.pdf` with Typst. `series.typ` is a copy of the master in *Theming Drupal*'s `cover/`, so change it there and copy it here. Book 4's subtitle and back cover text are drafts. The photo is by Bops92 (CC BY-SA 4.0, via Wikimedia Commons), and the font is Bricolage Grotesque (SIL Open Font License). |
 | `discovery/`, `research/` | The research behind the book's decisions (not part of the book). |
 | `tools/` | `build.py`, `update_numbers.py` and `design_figures.py` (screenshots each `<figure>` in `design/chapterNN/figures.html` into `manuscript/images/`; needs Playwright); `setup.sh` (builds the test site from `code/start/`, installing with `install.php`, because Drush 15 has no `site:install`), `use-step.sh` (puts a step on it) and `screenshots.py` (single shots and walks through the test site; needs Playwright). |
 
