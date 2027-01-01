@@ -22,7 +22,7 @@
 
 ## Resume here (2027-01-01)
 
-Discovery is done and the grilling questions are answered (see "2027-01-01 – Scope decisions"). Next: revise the outline and the size estimate for the new scope (tickets, donations and services departments, Stripe and PayPal in full, Chapter 9 possibly split), check each companion module candidate for an existing module to contribute to, then set the repository up like Book 2's when the author says go.
+Discovery is done and the grilling questions are answered (see "2027-01-01 – Scope decisions"). The outline and size estimate are revised (34 chapters, ~237,000 words, ~880 pages). Next: the author reads the revised outline and the new departments' stories, check each companion module candidate for an existing module to contribute to, then set the repository up like Book 2's when the author says go.
 
 ## 2026-12-26 – Title and repository
 
@@ -36,3 +36,10 @@ Discovery is done and the grilling questions are answered (see "2027-01-01 – S
 - Companion modules are no issue for this book. Contributing to an existing module comes first (patch, Drupal 11 port, co-maintainership); a new module only when that's better. Each module gets its own git repository and goes on drupal.org in the end.
 - Product photos as proposed: Commons/Openverse plus the author's own; fictional books, records and brands.
 - The author's real stores: the problems found on them go into the book in general terms; the car-parts store, the board-game association and the musician's sites are not named. The lesson studio may be named, because it will become a module on drupal.org when done.
+
+## 2027-01-01 – Outline revised
+
+- Three new department chapters in Part 3: 20 Services (lessons and workshops, with the lesson studio module), 21 Tickets (the 90th anniversary céilí), 22 Donations and "Choose Your Price" (the anniversary fund for the town hall's roof). Parts 4–6 renumbered (23–34); the UK store is now Chapter 32.
+- Chapter 9 now covers Stripe and PayPal in full (~14,000 words); the split into 9 Payments and 10 Stripe and PayPal is sketched in the outline, to decide when drafted.
+- New companion module candidates: time slots (delivery slots and lesson bookings, one module for both), and `commerce_choose_price` to help to a Drupal 11 release before writing a donations module.
+- Estimate: ~237,000 words, ~880 pages (range 815–980), 34 chapters.

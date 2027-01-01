@@ -21,7 +21,7 @@ Every person and place here is fictional. Decided by the author (2026-12-22): th
   - **Ciarán** runs **books and records**, and knows which customers want the vinyl and which the download. He's the first son behind the counter in ninety years, and the family's running joke is that he'll never get his name on the sign.
   - **Saoirse** ("Seer-sha", another name to say out loud), the youngest, started the **computer corner** and the **downloads** (e-books, the shop's own photo pack of the coast, gift cards). She wants the web store, and she is the reader's client, who asks for each chapter's feature.
 - **2027: ninety years.** The web store is built for the shop's 90th anniversary. That's why the reader builds it now, and it gives the store an anniversary sale for the promotions chapter.
-- **After Brexit**, the web store's customers in Britain pay customs and wait for parcels. The family opens a small UK shop with its own warehouse in Britain: that's Chapter 29's second store.
+- **After Brexit**, the web store's customers in Britain pay customs and wait for parcels. The family opens a small UK shop with its own warehouse in Britain: that's Chapter 32's second store.
 
 ### A brand for the theme
 
@@ -38,11 +38,13 @@ The store needs a brand for its theme (Part 5): the sign's lettering as the logo
 | **Computers** | CPUs, graphics cards, memory, storage, cables | Many product types with different attribute sets, "spec" fields versus customer-chosen attributes, the attribute explosion problem, faceted search on specs (socket, capacity, interface), compatibility between products, bundles ("build a PC"), price lists for business customers. |
 | **Downloads** | Software licenses, e-books, a photo pack, a subscription, gift cards | Licenses (`commerce_license`), files (`commerce_file`), recurring billing (`commerce_recurring`), gift cards, orders with nothing to ship (a checkout without shipping), access granted by a purchase (a role). |
 
-Optional departments, if the author wants them and the book has room:
+Added by the author's decision (2027-01-01: all of them, to cover almost everything with context). The people and events are proposals; change anything:
 
-- **Tickets** (an event): ticket capacity shared across products, a PDF ticket attached to the receipt email. The author has built this; see `04-lessons-from-real-stores.md`.
-- **Gift shop / donations**: "choose your price" and donations.
-- **Services**: bookings, lessons (gift cards for lessons, as on a real site).
+| Department | Products (examples) | What it teaches |
+|---|---|---|
+| **Services** | Orla's knitting lessons (Margaret's knitwear carried on), Aoife's bread and coffee workshops, online lessons | Selling time: dates, seats and booked time slots, access to online lessons (the lesson studio module, which the book may name), gift cards for lessons, cancellations and rescheduling. |
+| **Tickets** | The 90th anniversary céilí in the town hall: adult, child and family tickets | A capacity shared across ticket types, attendee details in checkout, a PDF ticket attached to the receipt email, checking tickets at the door, sold out and waiting lists. Problems from real ticket stores, explained in general terms. |
+| **Donations** | The anniversary fund for the town hall's roof; "pay what you want" for the photo pack | A price the customer sets (suggested amounts, a minimum), no VAT on donations, a donation added in the cart, recurring donations. |
 
 ## Things that cut across departments
 
@@ -52,7 +54,7 @@ These belong to the store, not to a department, and each gets one chapter or sec
 - **Currencies and prices**: one currency or several (the reader's country varies; the book can use one main currency and show a second).
 - **Taxes**: VAT (EU/UK, with reduced rates for food and books) and US sales tax as the two models. Which one the store uses is a story decision.
 - **Shipping**: flat rate, by weight, free over an amount, local delivery, pickup in store; shipping restrictions per product type.
-- **Payments**: the manual gateway (bank transfer, pay on pickup), the example gateway, and one real gateway in test mode (Stripe and/or PayPal).
+- **Payments**: the manual gateway (bank transfer, pay on pickup, on account), the example gateway, and Stripe and PayPal in test mode, both in full (2027-01-01).
 - **Customers**: guest checkout, accounts, the address book, wishlists, order history.
 - **Promotions**: a sale on one department, coupons, "buy 2 get 1", free shipping over an amount.
 - **Catalog and search**: categories per department, Views listings, Search API indexes, facets per department (size and color for clothes, specs for computers, format for books and records, price range everywhere).

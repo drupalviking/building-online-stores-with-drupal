@@ -16,21 +16,21 @@ Book 1's PDF gives the density: about **270 words a page**, figures included (ro
 
 ## The estimate
 
-The draft outline has **a preface, 31 chapters and 2 appendices** (updated 2026-12-22 after the author's decisions: a preface and a chapter on a second store added, the multilingual chapter dropped):
+The draft outline has **a preface, 34 chapters and 2 appendices** (updated 2026-12-22: a preface and a chapter on a second store added, the multilingual chapter dropped; updated 2027-01-01: services, tickets and donations added as departments, Stripe and PayPal both in full):
 
 | Part | Chapters | Words |
 |---|---|---|
 | Preface | 0 | 2,000 |
 | 1. Foundations | 1–5 | 31,000 |
-| 2. Selling (cart, checkout, orders, payments, taxes, promotions, shipping, stock) | 6–13 | 58,000 |
-| 3. The departments (pantry, books, records, computers, downloads, subscriptions and gift cards) | 14–19 | 42,000 |
-| 4. Finding products (Views, Search API, facets) | 20–22 | 19,000 |
-| 5. The store theme (the basics supplied from the book's code) | 23–26 | 26,000 |
-| 6. Running the store (incl. a second store) | 27–31 | 28,000 |
+| 2. Selling (cart, checkout, orders, payments with Stripe and PayPal, taxes, promotions, shipping, stock) | 6–13 | 63,000 |
+| 3. The departments (pantry, books, records, computers, downloads, subscriptions and gift cards, services, tickets, donations) | 14–22 | 62,000 |
+| 4. Finding products (Views, Search API, facets) | 23–25 | 19,000 |
+| 5. The store theme (the basics supplied from the book's code) | 26–29 | 26,000 |
+| 6. Running the store (incl. a second store) | 30–34 | 28,000 |
 | Appendices | A–B | 6,000 |
-| **Total** | **31 + preface + 2** | **~212,000** |
+| **Total** | **34 + preface + 2** | **~237,000** |
 
-At Book 1's density that is **about 790 pages and 600–700 figures**: a third bigger than Book 1, and the size of Book 3. A realistic range is **195,000–240,000 words (720–890 pages)**: the departments are where it grows, because each new kind of store finds something the plan didn't foresee.
+At Book 1's density that is **about 880 pages and 700–750 figures**: half as big again as Book 1, and bigger than Book 3. A realistic range is **220,000–265,000 words (815–980 pages)**: the departments are where it grows, because each new kind of store finds something the plan didn't foresee.
 
 Besides the text, the book carries:
 
@@ -45,7 +45,8 @@ Besides the text, the book carries:
 |---|---|
 | A multilingual store | Dropped (the author, 2026-12-22): mentioned as an option in "Where next". |
 | Each department as its own chapter | Decided (the author, 2026-12-22). Each new department adds 6,000–8,000 words. |
-| Optional departments (tickets, donations, services) | +5,000–7,000 words each. |
+| Services, tickets and donations | Decided (the author, 2027-01-01): all three in, +20,000 words. |
+| Stripe and PayPal in full | Decided (the author, 2027-01-01): +5,000 words in Chapter 9, which may be split in two. |
 | Headless / Commerce API in depth | +8,000 words. Recommended: a section in "Where next". |
 | Drupal 11, not 12 | Decided (the author, 2026-12-22). Commerce 3.4.0 (2026-12-03) supports Drupal 10.3 and 11 only; Drupal 12 support is in the unreleased 4.x branch. Most of the contrib the outline needs (stock, license, file, Stripe, wishlist, gift cards, variation bundles, Facets) has no Drupal 12 release either. Targeting Drupal 12 now would stall the book; targeting Drupal 11.x with Commerce 3.4 doesn't. |
 | Companion modules | Decided: written and published on drupal.org, not in the book. Their text in the book is small, but each is a module to build, release and maintain before its chapter. No contrib module exists for perishables/best-before dates, preorders or donations, and the weight-tariff shipping module has no Drupal 11 release. Each needs a small tested custom module, or the topic shrinks to a box. |
@@ -55,6 +56,6 @@ Besides the text, the book carries:
 The author chose (2026-12-22) Drupal core only, Drupal 11, and one chapter per department: option 1, the one big book.
 
 
-1. **One big book (recommended if the author wants the "everything store")**: the outline as it is, ~212,000 words, ~790 pages (the chosen option). Same scale as Book 3. Long, but each Part stands alone, and the PDF can have a good table of contents.
-2. **A slimmer book**: departments woven into the feature chapters (clothing into attributes, pantry into shipping and stock, downloads into a single "digital goods" chapter), no Chapter 29, a shorter Part 6. ~160,000–170,000 words, ~600 pages, the size of Book 1.
+1. **One big book (recommended if the author wants the "everything store")**: the outline as it is, ~237,000 words, ~880 pages (the chosen option, grown 2027-01-01). Same scale as Book 3. Long, but each Part stands alone, and the PDF can have a good table of contents.
+2. **A slimmer book**: departments woven into the feature chapters (clothing into attributes, pantry into shipping and stock, downloads into a single "digital goods" chapter), no second-store chapter (32), a shorter Part 6. ~160,000–170,000 words, ~600 pages, the size of Book 1.
 3. **Two volumes**: *Building Online Stores with Drupal* (Parts 1, 2, 4 and 5: a complete store with a theme, ~140,000 words, ~520 pages) and a second volume on kinds of stores (Part 3 and Part 6, ~70,000 words, ~260 pages). Matches the joke: the trilogy's fourth and fifth books.

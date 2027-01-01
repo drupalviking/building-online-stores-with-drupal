@@ -1,8 +1,8 @@
 # Draft outline
 
-A first chapter-by-chapter plan, proposed 2026-12-22, for the author to grill. Nothing here is decided. Each chapter has a word budget, measured against Book 2's average (~5,300 words a chapter at Book 1's level of detail: every step shown, many screenshots); the totals are in `01-size-estimate.md`.
+A chapter-by-chapter plan, proposed 2026-12-22 and revised 2027-01-01 after the author's answers (all departments in, Stripe and PayPal in full, companion modules welcome). Each chapter has a word budget, measured against Book 2's average (~5,300 words a chapter at Book 1's level of detail: every step shown, many screenshots); the totals are in `01-size-estimate.md`.
 
-**Decided** (the author, 2026-12-22): Drupal 11.x with Commerce 3.4 (Commerce has no Drupal 12 release yet; update when we're comfortable); **Drupal core only**, no Drupal CMS, and the preface says so; one chapter per department, more departments added later if needed; a theme of our own from core's **Starterkit** with a simple design (Belgrade only as a reference); the store is in **Ireland, with a second store in the UK** (`05-country-and-stores.md`); **no multilingual chapter**, only a mention that it's an option. **Assumptions** (questions in `docs/backlog.md`): the reader knows Book 1 (site building) and has met Book 2 (theming); custom code only where Commerce and contrib can't do it, and kept small (Book 3 is the module book); the departments of `03-the-store.md`; Stripe or PayPal in test mode as the real gateway.
+**Decided** (the author, 2026-12-22): Drupal 11.x with Commerce 3.4 (Commerce has no Drupal 12 release yet; update when we're comfortable); **Drupal core only**, no Drupal CMS, and the preface says so; one chapter per department, more departments added later if needed; a theme of our own from core's **Starterkit** with a simple design (Belgrade only as a reference); the store is in **Ireland, with a second store in the UK** (`05-country-and-stores.md`); **no multilingual chapter**, only a mention that it's an option. **Assumptions** (questions in `docs/backlog.md`): the reader knows Book 1 (site building) and has met Book 2 (theming); custom code only where Commerce and contrib can't do it, and kept small (Book 3 is the module book); the departments of `03-the-store.md`, all of them (2027-01-01: cover almost everything, with context); the manual gateway, Stripe and PayPal in test mode, each in full (2027-01-01).
 
 **Running threads:**
 - **Fields or attributes?** Every department asks it again; Chapter 4 gives the rule, Chapter 17 shows what happens when it's ignored.
@@ -28,7 +28,7 @@ A first chapter-by-chapter plan, proposed 2026-12-22, for the author to grill. N
 | 6 | The Cart | Add to cart, the cart block and page, carts for anonymous users, combining carts at login, the cart's Views, quantity rules, "add to cart" links. | 6,000 |
 | 7 | Checkout | Checkout flows and panes, steps, guest checkout and login, billing and shipping profiles, the address book, extra fields on the order, the review step, checkout completion. | 8,000 |
 | 8 | Orders | Order types and order item types, workflows and transitions, number patterns, the order log, the admin screens, the customer's order history, order emails (receipt, and changing it). | 8,000 |
-| 9 | Payments | Gateways (onsite, offsite, manual), the example gateway, the manual gateway (bank transfer, pay on pickup), Stripe and/or PayPal in test mode, authorize and capture, refunds, payment methods stored for customers, PCI in plain words. | 9,000 |
+| 9 | Payments | Gateways (onsite, offsite, manual), the example gateway, the manual gateway (bank transfer, pay on pickup, "on account" for business customers), authorize and capture, refunds, payment methods stored for customers, PCI in plain words. **Stripe** in test mode in full (`commerce_stripe` 2.2.3: Payment Element, 3-D Secure, webhooks, stored cards, refunds from Drupal and from Stripe's dashboard). **PayPal** in its sandbox in full (`commerce_paypal` 2.2.1: PayPal Checkout, Smart Payment Buttons on the cart and in checkout, Pay Later, the sandbox accounts, webhooks, refunds). Judging a local gateway in a box. **Split candidate** (see below). | 14,000 |
 | 10 | Taxes | Tax types (VAT for EU/UK, sales tax for the US, custom), tax rates and reduced rates (food, books), prices with and without tax, tax registrations, external services (Avalara, TaxJar) in a box. | 6,000 |
 | 11 | Promotions and Coupons | Offers and conditions, a department sale, coupons, "buy X get Y", free shipping over an amount, combining promotions, usage limits. | 6,000 |
 | 12 | Shipping | `commerce_shipping` and `physical`: weight and dimensions on variations, shipment types, shipping methods (flat rate and per item are built in; by weight has no Drupal 11 module release, so conditions or a small plugin), free shipping, local delivery and pickup, packers, carriers' modules in a box. | 9,000 |
@@ -43,15 +43,18 @@ A first chapter-by-chapter plan, proposed 2026-12-22, for the author to grill. N
 | 16 | The Record Shop | Formats as variations (vinyl, CD, FLAC, MP3), track lists, audio previews, related products and cross-selling. | 6,000 |
 | 17 | The Computer Department | Several product types with their own attributes and spec fields, the attribute explosion and the way out, compatibility between products, bundles ("build a PC": `commerce_variation_bundle`, or add-ons with `commerce_vado`; `commerce_product_bundle` is dead), prices for business customers. | 8,000 |
 | 18 | Downloads: Files and Licenses | `commerce_file` and `commerce_license`: selling files, download limits, licenses that grant a role, software keys, orders with nothing to ship. | 7,000 |
-| 19 | Subscriptions and Gift Cards | `commerce_recurring` (plans, billing periods, trials, dunning), gift cards (`commerce_giftcard`), selling access to lessons. | 7,000 |
+| 19 | Subscriptions and Gift Cards | `commerce_recurring` (plans, billing periods, trials, dunning), gift cards (`commerce_giftcard`): selling, redeeming, balances, gift cards as a payment in checkout. | 7,000 |
+| 20 | Services: Lessons and Workshops | Selling time rather than things: Orla's knitting lessons and Aoife's bread and coffee workshops. Lessons as products with dates and seats, booking a time slot, selling access to online lessons with the **lesson studio** module (the author's, to be published on drupal.org, and named in the book), gift cards for lessons (from Chapter 19), cancellations and rescheduling, orders with nothing to ship. | 7,000 |
+| 21 | Tickets: the Anniversary Céilí | The 90th anniversary's céilí in Clooraghan's hall: event tickets as a product type (adult, child, family), a capacity shared across ticket types (`commerce_registration` or shared stock: compared), attendee details in checkout, a PDF ticket with a QR code attached to the receipt email (Entity Print), checking tickets at the door, sold out and waiting lists. The problems come from real ticket stores, explained in general terms. | 7,000 |
+| 22 | Donations and "Choose Your Price" | The anniversary fund for the town hall's roof: a donation product where the customer sets the amount, suggested amounts, a minimum, no VAT on donations, a donation added in the cart ("round up"), recurring monthly donations with `commerce_recurring`, thank-you emails; "pay what you want" for the shop's photo pack in Downloads. | 6,000 |
 
 ## Part 4: Finding products
 
 | # | Chapter | What's in it | Budget |
 |---|---|---|---|
-| 20 | The Catalog with Views | Department and category pages with taxonomy, product listings, sorting, Better Exposed Filters, "new arrivals", "on sale". | 6,000 |
-| 21 | Search API for a Store | An index of products or of variations (the official docs index products, which can't facet on price or attributes per variation: the book should weigh both), the database backend (Solr in a box), what to index (prices, attributes, stock), search pages. | 6,000 |
-| 22 | Facets | Facets per department (size and color, format, specs, price range), facet blocks, summaries, pretty paths, AJAX, facets and caching. | 7,000 |
+| 23 | The Catalog with Views | Department and category pages with taxonomy, product listings, sorting, Better Exposed Filters, "new arrivals", "on sale". | 6,000 |
+| 24 | Search API for a Store | An index of products or of variations (the official docs index products, which can't facet on price or attributes per variation: the book should weigh both), the database backend (Solr in a box), what to index (prices, attributes, stock), search pages. | 6,000 |
+| 25 | Facets | Facets per department (size and color, format, specs, price range), facet blocks, summaries, pretty paths, AJAX, facets and caching. | 7,000 |
 
 ## Part 5: The store theme
 
@@ -59,20 +62,20 @@ Builds on Book 2. The store theme is our own, generated from core's **Starterkit
 
 | # | Chapter | What's in it | Budget |
 |---|---|---|---|
-| 23 | A Theme for the Store | The store's simple design (brand, tokens), generating the theme with Starterkit, putting in the supplied basics (layout, header, footer, text, colors) from the book's code, what Commerce gives a theme (templates, theme hooks, libraries, its CSS), what Book 2 covers and what's new. | 6,000 |
-| 24 | Product Pages and Product Cards | Product and variation templates (Belgrade's overrides as a reference), field injection (variation fields on the product page), attribute swatches ("Rendered attribute" plus `color_field` on the attribute values, themed in `commerce-product-attribute-value.html.twig`), the gallery, a product card component used everywhere, price display, badges (sale, new, out of stock). | 8,000 |
-| 25 | The Catalog, Facets and the Mini-Cart | Listing grids, facet styling (checkboxes, color swatches, price slider), the mini-cart in the header, the empty states. | 6,000 |
-| 26 | Cart, Checkout and Emails | The cart page, the checkout form and its panes, the progress indicator, order confirmation, the receipt email's template, accessibility of forms and errors. | 8,000 |
+| 26 | A Theme for the Store | The store's simple design (brand, tokens), generating the theme with Starterkit, putting in the supplied basics (layout, header, footer, text, colors) from the book's code, what Commerce gives a theme (templates, theme hooks, libraries, its CSS), what Book 2 covers and what's new. | 6,000 |
+| 27 | Product Pages and Product Cards | Product and variation templates (Belgrade's overrides as a reference), field injection (variation fields on the product page), attribute swatches ("Rendered attribute" plus `color_field` on the attribute values, themed in `commerce-product-attribute-value.html.twig`), the gallery, a product card component used everywhere, price display, badges (sale, new, out of stock). | 8,000 |
+| 28 | The Catalog, Facets and the Mini-Cart | Listing grids, facet styling (checkboxes, color swatches, price slider), the mini-cart in the header, the empty states. | 6,000 |
+| 29 | Cart, Checkout and Emails | The cart page, the checkout form and its panes, the progress indicator, order confirmation, the receipt email's template, accessibility of forms and errors. | 8,000 |
 
 ## Part 6: Running the store
 
 | # | Chapter | What's in it | Budget |
 |---|---|---|---|
-| 27 | Customers | Accounts and guests, the address book, order history, wishlists, reorder. | 5,000 |
-| 28 | Importing Products and Talking to Other Systems | Importing products and variations (Migrate or Feeds, CSV), exporting orders, webhooks, an accounting system in a box. | 6,000 |
-| 29 | A Second Store: the UK Shop | Several stores in one site: a store in another country and currency (GBP), products available per store, its own warehouse (stock locations with `commerce_stock_local`), its own shipping methods and tax registration, which store a customer gets, carts per store. | 8,000 |
-| 30 | Going Live | Performance and caching for carts, cron and queues, security, PCI, test orders, monitoring payments, legal pages, recipes for the store's setup. | 6,000 |
-| 31 | Where Next | Commerce API and headless, marketplaces (many sellers), a store in several languages (what translating products, attributes and checkout takes, and the locale/config drift trap: an option, not a chapter), Commerce Kickstart, Drupal 12 and Commerce 4, the Commerce community. | 3,000 |
+| 30 | Customers | Accounts and guests, the address book, order history, wishlists, reorder. | 5,000 |
+| 31 | Importing Products and Talking to Other Systems | Importing products and variations (Migrate or Feeds, CSV), exporting orders, webhooks, an accounting system in a box. | 6,000 |
+| 32 | A Second Store: the UK Shop | Several stores in one site: a store in another country and currency (GBP), products available per store, its own warehouse (stock locations with `commerce_stock_local`), its own shipping methods and tax registration, which store a customer gets, carts per store. | 8,000 |
+| 33 | Going Live | Performance and caching for carts, cron and queues, security, PCI, test orders, monitoring payments, legal pages, recipes for the store's setup. | 6,000 |
+| 34 | Where Next | Commerce API and headless, marketplaces (many sellers), a store in several languages (what translating products, attributes and checkout takes, and the locale/config drift trap: an option, not a chapter), Commerce Kickstart, Drupal 12 and Commerce 4, the Commerce community. | 3,000 |
 
 ## Appendices
 
@@ -81,15 +84,22 @@ Builds on Book 2. The store theme is our own, generated from core's **Starterkit
 | A | Setting up the example store (scripts, the example product data, the readers' repository) | 2,000 |
 | B | Answers to the advanced exercises | 4,000 |
 
+## Splitting Chapter 9
+
+With Stripe and PayPal both in full, Chapter 9 grows to ~14,000 words, more than twice a normal chapter. The author's call (2027-01-01): keep it whole for now and decide when it's drafted. If it's split, the natural seam is **9 Payments** (how Commerce handles payments, the example and manual gateways, authorize and capture, refunds, stored methods, PCI: ~7,000) and **10 Stripe and PayPal** (~7,000), which renumbers every chapter after it.
+
 ## Companion modules on drupal.org
 
-The author's decision (2026-12-22): where no contrib module exists, we write one and publish it on drupal.org as its own project, not as part of the book. The book uses it like any other contrib module and says, in a box, that we found it missing and wrote it (with the link). Before writing anything, check the issue queues and look for an abandoned project to adopt or a maintainer who'd take a patch or a co-maintainer: drupal.org discourages duplicate modules. Each module needs a release before its chapter is written, and someone to maintain it afterwards: these are commitments beyond the book.
+The author's decision (2026-12-22): where no contrib module exists, we write one and publish it on drupal.org as its own project, not as part of the book. The book uses it like any other contrib module and says, in a box, that we found it missing and wrote it (with the link). Before writing anything, check the issue queues and look for an abandoned project to adopt or a maintainer who'd take a patch or a co-maintainer: drupal.org discourages duplicate modules. Each module gets its own git repository and goes on drupal.org in the end (the author, 2027-01-01). Each module needs a release before its chapter is written, and someone to maintain it afterwards: these are commitments beyond the book.
 
 | Candidate | Why | Chapter |
 |---|---|---|
 | Perishables: best-before dates and delivery dates/time slots in checkout | No module exists for modern Commerce. | 14 |
 | Preorders | Only a Drupal 7 module exists. | 13, 15 |
-| Donations / "choose your price" | No healthy module (the old ones are unsupported or dev-only); only if the book keeps donations. | optional |
+| Donations / "choose your price" | No healthy module: `commerce_choose_price` has no Drupal 11 stable (help it get one first), `commerce_donate` is unsupported, `commerce_recurring_donation_widget` is dev only. | 22 |
+| Time slots: delivery slots for the pantry and booked times for lessons | No module found yet; one module could serve both. To research. | 14, 20 |
+| Shared ticket capacity and PDF tickets | Check `commerce_registration` 3.4.0 and Entity Print first; maybe no new module. | 21 |
+| The lesson studio | The author's module, to be published on drupal.org; the book may name it. | 20 |
 | Shipping by weight tariff | `commerce_shipping_weight_tariff` exists but has no Drupal 11 release: help it get one (patch, co-maintainership) rather than write a new one. | 12 |
 
 Not modules, to check in the chapter itself:

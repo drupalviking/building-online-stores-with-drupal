@@ -25,7 +25,9 @@
 
 - [ ] Check the Irish and UK VAT rates against Revenue and HMRC, and against the rates Commerce 3.4 ships.
 
-- [ ] Revise the outline and the size estimate for the 2027-01-01 decisions (three more departments, a full PayPal section, possibly Chapter 9 split in two, donations' companion module).
+- [ ] The author reads the revised outline (`discovery/02-draft-outline.md`) and the three new departments' stories (`discovery/03-the-store.md`: Orla's and Aoife's lessons, the anniversary céilí, the town hall fund).
+- [ ] Decide whether Chapter 9 (payments, ~14,000 words) is split in two; the author's call: when it's drafted.
+- [ ] Research modules for booking time slots (the pantry's delivery slots and the lessons), and `commerce_registration` versus shared stock for ticket capacity.
 - [ ] For each companion module candidate, check the issue queues and existing projects for a module to contribute to, before writing a new one.
 - [ ] Check every contrib module the outline depends on against Drupal 11/12 on a test site (DDEV), not only on drupal.org.
 - [ ] Set the repository up like Book 2's (`manuscript/`, `code/`, `tools/`, `data/numbers.yml`, `PROJECT-LOG.md`, the `write-chapter` skill), when the author says go.
