@@ -28,7 +28,7 @@ The text and images are licensed under the [Creative Commons Attribution-ShareAl
 | `OUTLINE.md` | What goes in each chapter. |
 | `PROJECT-LOG.md` | Decisions, history, the store's site, open items, and the backlog. |
 | `discovery/`, `research/` | The research behind the book's decisions (not part of the book). |
-| `tools/` | `build.py`, `update_numbers.py` and `design_figures.py` (screenshots each `<figure>` in `design/chapterNN/figures.html` into `manuscript/images/`; needs Playwright); `setup.sh` (makes the test site) and `use-step.sh` (puts a step on it) come with the first chapter that needs them. |
+| `tools/` | `build.py`, `update_numbers.py` and `design_figures.py` (screenshots each `<figure>` in `design/chapterNN/figures.html` into `manuscript/images/`; needs Playwright); `setup.sh` (builds the test site from `code/start/`, installing with `install.php`, because Drush 15 has no `site:install`), `use-step.sh` (puts a step on it) and `screenshots.py` (single shots and walks through the test site; needs Playwright). |
 
 ## Writing
 
@@ -72,7 +72,16 @@ python3 tools/build.py
 
 ### The test site
 
-The store is tested on a DDEV site next to this folder, `../dunmore-and-daughters`: Drupal 11 with Commerce 3, built from scratch. It isn't built yet; `tools/setup.sh` and `tools/use-step.sh` come with the first chapter that needs them. `PROJECT-LOG.md` ("The store's site") has its state.
+The store is tested on a DDEV site next to this folder, `../dunmore-and-daughters`: Drupal 11 with Commerce 3, built from scratch. Build it with `tools/setup.sh`, and log in with `admin` / `12345`. `PROJECT-LOG.md` ("The store's site") has its state.
+
+```bash
+tools/setup.sh                 # builds ../dunmore-and-daughters as Chapter 2 starts it, with a DDEV snapshot 'start'
+tools/use-step.sh 02 02        # the site at the end of Chapter 2 (configuration import, then the step's content.php)
+tools/use-step.sh start        # back to the snapshot 'start'
+tools/screenshots.py 02        # Chapter 2's screenshots (the Python with Playwright: see tools/screenshots.py)
+```
+
+A step carries the site's full configuration (`config/sync/`) and, only when they change, the Composer files, `patches/`, custom code, the settings files (`web/sites/default/settings.php`, `settings.local.php`) and `.gitignore`; `use-step.sh` takes those from the newest step up to the one asked for. Content (the store, products) comes from a step's `content.php`. The commands are Drupal's `dr` (Drush 15), called as `ddev dr`.
 
 ## Contents and status
 
@@ -83,7 +92,7 @@ The plan for each chapter is in `OUTLINE.md`.
 | **Part 1: Foundations** |  |
 | Preface | Proposed. |
 | 1. What Drupal Commerce Is, and the Store We'll Build | **Reviewed** (2027-01-01) on `feature/chapter-01-what-commerce-is`: the author kept everything as drafted. The Dunmore story and Saoirse's brief; what Commerce is and its history (Ubercart to Commerce 4); what it does and leaves to contrib and to us; the building blocks (Figure 1.1) and one order's life (Figure 1.2); the store part by part, with the departments table; the 2037 box; Coming from WooCommerce or Shopify (a terms table); what you need and what you can skip. About 5,000 words, 2 figures (from `design/chapter01/figures.html`). |
-| 2. Installing Commerce and Setting Up the Store | Proposed. |
+| 2. Installing Commerce and Setting Up the Store | **Reviewed** (2027-01-01) on `feature/chapter-02-installing-commerce`: the author kept everything as drafted (the tools section in the chapter, the Kickstart section, the practice-site exercise). A new Drupal 11.5 site in DDEV, installed in the browser; Drush 15 and `dr`; `config/sync/` outside the web root; the country (and Monday) before Commerce, because Commerce imports the country's currency; Commerce with Composer and its dependencies (a table with versions and Drupal 12 status); the 13 submodules and when each is turned on; the dashboard and configuration pages; the euro and number formats (`en-IE`); store types; the store (no Eircode); store is content, not configuration; the book's steps and tools; Commerce Kickstart and why we build by hand; `settings.php` and `settings.local.php` in git with an environment switch, and the project in git. About 6,900 words, 15 screenshots (`tools/screenshots.py 02`), steps `01-commerce` and `02-the-store`. |
 | 3. Products and Variations | Proposed. |
 | 4. Attributes: the Clothing Department | Proposed. |
 | 5. Prices and Currencies | Proposed. |
@@ -129,6 +138,7 @@ The plan for each chapter is in `OUTLINE.md`.
 
 - Every module's version and Drupal 11/12 status (`data/numbers.yml`, `python3 tools/update_numbers.py`).
 - Patches and merge requests the book relies on, and whether they've been released (PROJECT-LOG's "Bugs found in other projects").
+- Chapter 2: Drush 15 and `dr` (which commands and short forms exist: `cex` didn't, `cr` and `cim` did); whether Drupal's installer still leaves the default country empty, and Commerce still imports the US dollar without one; the welcome page as the front page (visitors get Access denied); Commerce Kickstart's version, Drush and Drupal 12 status; Address's Drupal 12 release (2.1 beta as we wrote); retake the screenshots with `tools/screenshots.py 02` after new releases.
 
 ## The series
 
