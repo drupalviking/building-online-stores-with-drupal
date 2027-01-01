@@ -24,11 +24,11 @@ The text and images are licensed under the [Creative Commons Attribution-ShareAl
 | `code/chapterNN/scripts/` | Tools that live in the reader's own project, next to `web/`. |
 | `data/numbers.yml` | Versions and dates that go out of date, filled into the manuscript by the build. |
 | `data/products/` | The example products and their photo credits (to come). |
-| `design/` | The store's brand for the theme: the logo (the shop sign), fonts with their licenses (to come). |
+| `design/` | Each chapter's figure sources (`chapterNN/figures.html`); later the store's brand for the theme: the logo (the shop sign), fonts with their licenses. |
 | `OUTLINE.md` | What goes in each chapter. |
 | `PROJECT-LOG.md` | Decisions, history, the store's site, open items, and the backlog. |
 | `discovery/`, `research/` | The research behind the book's decisions (not part of the book). |
-| `tools/` | `build.py` and `update_numbers.py`; `setup.sh` (makes the test site) and `use-step.sh` (puts a step on it) come with the first chapter that needs them. |
+| `tools/` | `build.py`, `update_numbers.py` and `design_figures.py` (screenshots each `<figure>` in `design/chapterNN/figures.html` into `manuscript/images/`; needs Playwright); `setup.sh` (makes the test site) and `use-step.sh` (puts a step on it) come with the first chapter that needs them. |
 
 ## Writing
 
@@ -76,13 +76,13 @@ The store is tested on a DDEV site next to this folder, `../dunmore-and-daughter
 
 ## Contents and status
 
-The plan for each chapter is in `OUTLINE.md`. Nothing is drafted yet.
+The plan for each chapter is in `OUTLINE.md`.
 
 | Chapter | Status |
 |---|---|
 | **Part 1: Foundations** |  |
 | Preface | Proposed. |
-| 1. What Drupal Commerce Is, and the Store We'll Build | Proposed. |
+| 1. What Drupal Commerce Is, and the Store We'll Build | **Drafted** (2027-01-01) on `feature/chapter-01-what-commerce-is`, for the author's review. The Dunmore story and Saoirse's brief; what Commerce is and its history (Ubercart to Commerce 4); what it does and leaves to contrib and to us; the building blocks (Figure 1.1) and one order's life (Figure 1.2); the store part by part, with the departments table; the 2037 box; Coming from WooCommerce or Shopify (a terms table); what you need and what you can skip. About 5,000 words, 2 figures (from `design/chapter01/figures.html`). |
 | 2. Installing Commerce and Setting Up the Store | Proposed. |
 | 3. Products and Variations | Proposed. |
 | 4. Attributes: the Clothing Department | Proposed. |

@@ -264,6 +264,16 @@ numbers:
       path: packages.drupal/commerce_valitor.*.version
       stable: true
 
+  commerce_usage:
+    value: '36,500'
+    label: 'Sites using Drupal Commerce, all versions, rounded (36,562 on 2027-01-01). Chapter 1. No fetch: drupal.org''s API gives it per branch; add them up'
+    source: https://www.drupal.org/project/usage/commerce
+
+  commerce7_usage:
+    value: '9,700'
+    label: 'Sites using Commerce 1 (7.x-1.x) on Drupal 7, rounded (9,730 on 2027-01-01). Chapter 1'
+    source: https://www.drupal.org/project/usage/commerce
+
   ddev_version:
     value: '1.25.6'
     label: 'DDEV, the version the test site is built with. No fetch: it says what we used, not the newest; check the newest at publication'
